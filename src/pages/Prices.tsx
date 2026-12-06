@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import CTAButton from "@/components/CTAButton";
 import SectionHeading from "@/components/SectionHeading";
 import { pricesPageData } from "@/data/prices";
@@ -14,18 +14,7 @@ import {
 const Prices = () => {
   const { dict } = useLanguage();
   useSEO("prices");
-  const [openSection, setOpenSection] = useState<string>(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("prices-open-section") || "item-0";
-    }
-    return "item-0";
-  });
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("prices-open-section", openSection);
-    }
-  }, [openSection]);
+  const [openSection, setOpenSection] = useState<string>("item-0");
 
   return (
     <div>

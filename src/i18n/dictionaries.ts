@@ -172,7 +172,7 @@ export const dictionaries = {
       cancellation: {
         title: "Afbud og afbestilling",
         before: "Afbud skal ske telefonisk på ",
-        after: " for at være gældende.",
+        after: " senest 12 timer før din aftale for at være gældende. Ved for sent afbud eller udeblivelse forbeholder vi os retten til at opkræve den fulde pris.",
         call: "Ring nu",
       },
       location: "Beliggenhed",
@@ -189,7 +189,7 @@ export const dictionaries = {
     booking: {
       eyebrow: "Planlæg",
       title: "Book Din Tid",
-      cancellationNotice: { before: "Bemærk: Eventuel afbestilling skal ske telefonisk på ", after: " for at være gældende." },
+      cancellationNotice: { before: "Bemærk: Afbud skal ske telefonisk på ", after: " senest 12 timer før din aftale. Ved for sent afbud eller udeblivelse forbeholder vi os retten til at opkræve den fulde pris." },
       subtitle: "Oplev eksklusiv luksushårpleje i Aalborg",
       ctaSubtext: "Klik på knappen ovenfor for at få adgang til vores bookingsystem",
       policies: {
@@ -206,9 +206,9 @@ export const dictionaries = {
           title: "Aflysningspolitik",
           description: "Vi beder venligst om din hensynsfuldhed",
           points: [
-            "48 timers varsel påkrævet — Giv venligst mindst 48 timers varsel ved aflysninger eller ændringer.",
-            "Sen aflysning — Aflysninger med mindre end 48 timers varsel kan medføre et gebyr på 50% af serviceprisen.",
-            "Udeblivelsespolitik — Missede aftaler uden varsel vil blive opkrævet 100% af serviceprisen.",
+            "Afbud telefonisk — Afbud og ændringer skal ske telefonisk på 26 23 22 49.",
+            "Senest 12 timer før — Afbud skal ske senest 12 timer før den aftalte behandling.",
+            "For sent afbud og udeblivelse — Vi forbeholder os retten til at opkræve 100 % af den bookede behandlings pris. Dette gælder med forbehold for dine ufravigelige rettigheder som forbruger.",
           ],
         },
       },
@@ -380,7 +380,6 @@ export const dictionaries = {
       followUs: "Følg Os",
       bookSection: {
         title: "Book Din Tid",
-      cancellationNotice: { before: "Bemærk: Eventuel afbestilling skal ske telefonisk på ", after: " for at være gældende." },
         text: "Oplev eksklusiv luksushårpleje. Kun efter aftale.",
         cta: "Book Nu",
       },
@@ -562,7 +561,7 @@ export const dictionaries = {
       cancellation: {
         title: "Cancellations",
         before: "Cancellations must be made by phone on ",
-        after: " to be valid.",
+        after: " no later than 12 hours before your appointment to be valid. For late cancellations or no-shows, we reserve the right to charge the full price.",
         call: "Call now",
       },
       location: "Location",
@@ -579,7 +578,7 @@ export const dictionaries = {
     booking: {
       eyebrow: "Schedule",
       title: "Book Your Appointment",
-      cancellationNotice: { before: "Note: Any cancellation must be made by phone on ", after: " to be valid." },
+      cancellationNotice: { before: "Note: Cancellations must be made by phone on ", after: " no later than 12 hours before your appointment. For late cancellations or no-shows, we reserve the right to charge the full price." },
       subtitle: "Experience exclusive luxury haircare in Aalborg",
       ctaSubtext: "Click the button above to access our booking system",
       policies: {
@@ -596,9 +595,9 @@ export const dictionaries = {
           title: "Cancellation Policy",
           description: "We kindly ask for your consideration",
           points: [
-            "48-hour notice required — Please provide at least 48 hours' notice for cancellations or rescheduling.",
-            "Late cancellations — Cancellations with less than 48 hours' notice may incur a fee of 50% of the service price.",
-            "No-show policy — Missed appointments without notice will be charged at 100% of the service price.",
+            "Cancel by phone — Cancellations and changes must be made by phone on 26 23 22 49.",
+            "At least 12 hours before — Cancellations must be made no later than 12 hours before the appointment.",
+            "Late cancellations and no-shows — We reserve the right to charge 100% of the booked treatment's price. This is subject to your mandatory rights as a consumer.",
           ],
         },
       },
@@ -782,7 +781,6 @@ export const dictionaries = {
       followUs: "Follow Us",
       bookSection: {
         title: "Book Your Appointment",
-      cancellationNotice: { before: "Note: Any cancellation must be made by phone on ", after: " to be valid." },
         text: "Experience exclusive luxury haircare. By appointment only.",
         cta: "Book Now",
       },

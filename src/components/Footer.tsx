@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom";
 import { Instagram, Facebook, Cookie } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useCookieConsent } from "@/contexts/CookieConsentContext";
 import { globalSettings } from "@/data/globals";
 
 const Footer = () => {
   const { dict } = useLanguage();
-  const { openSettings } = useCookieConsent();
   const { siteTitle, businessInfo } = globalSettings;
 
   const isDanish = dict.nav.home === "Hjem";
@@ -85,13 +83,13 @@ const Footer = () => {
               <span className="ml-4 text-gold/30">•</span>
             </span>
           ))}
-          <button
-            onClick={openSettings}
+          <Link
+            to="/cookiepolitik#samtykke"
             className="flex items-center gap-1.5 text-primary-foreground/60 hover:text-primary-foreground font-inter text-xs transition-colors"
           >
             <Cookie className="w-3 h-3" />
             {isDanish ? "Cookie-indstillinger" : "Cookie Settings"}
-          </button>
+          </Link>
         </div>
 
         {/* Copyright + CVR */}

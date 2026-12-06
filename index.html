@@ -22,25 +22,6 @@
     <meta name="twitter:site" content="@HairbyGashi" />
     <meta name="twitter:image" content="https://hairbygashi.dk/og-image.png" />
     
-    <!-- DNS prefetch for external domains -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-    <link rel="dns-prefetch" href="https://hair-by-gashi.planway.com">
-    
-    <!-- Preconnect for fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <!-- Font loading with display swap -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap&subset=latin-ext" as="style">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap&subset=latin-ext" rel="stylesheet" media="print" onload="this.media='all'">
-    
-    <!-- Video loads on-demand via metadata preload for bandwidth optimization -->
-    
-    <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    </noscript>
-    
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -65,11 +46,7 @@
     <script>
       (function() {
         try {
-          const storedTheme = localStorage.getItem('theme') || 'dark';
-          let effectiveTheme = storedTheme;
-          if (storedTheme === 'system') {
-            effectiveTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          }
+          const effectiveTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
           document.documentElement.classList.add(effectiveTheme);
           const storedLang = localStorage.getItem('language') || 'da';
           document.documentElement.lang = storedLang;

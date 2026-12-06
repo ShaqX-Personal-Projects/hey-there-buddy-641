@@ -1,114 +1,82 @@
-import SectionHeading from "@/components/SectionHeading";
 import { useSEO } from "@/hooks/useSEO";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useCookieConsent } from "@/contexts/CookieConsentContext";
+import { Button } from "@/components/ui/button";
+import { LegalPage, LegalSection, ext } from "@/components/legal/LegalLayout";
 
 const CookiePolicy = () => {
   useSEO("cookiePolicy");
+  const { language } = useLanguage();
+  const da = language === "da";
+  const { planwayConsent, consentTimestamp, revokePlanwayConsent } = useCookieConsent();
+
+  const rows = da
+    ? [
+        ["theme", "Hair by Gashi", "Husker det tema (mørkt/lyst), du selv har valgt", "Præference (lokal lagring)", "Indtil du sletter det"],
+        ["language", "Hair by Gashi", "Husker det sprog, du selv har valgt", "Præference (lokal lagring)", "Indtil du sletter det"],
+        ["planway-consent", "Hair by Gashi", "Husker dit samtykke til at vise Planways bookingvindue", "Nødvendig (lokal lagring)", "12 måneder"],
+        ["PHPSESSID", "Planway", "Sessionscookie til bookingsystemet", "Tredjepart – kun efter samtykke", "Session"],
+        ["cookie_consent_level", "Planway", "Planways eget cookievalg", "Tredjepart – kun efter samtykke", "Se Planway"],
+        ["fbapc_…", "Meta (via Planway)", "Lokal lagring sat af Meta-script i Planway", "Tredjepart – kun efter samtykke", "Se Meta/Planway"],
+      ]
+    : [
+        ["theme", "Hair by Gashi", "Remembers the theme (dark/light) you chose", "Preference (local storage)", "Until you delete it"],
+        ["language", "Hair by Gashi", "Remembers the language you chose", "Preference (local storage)", "Until you delete it"],
+        ["planway-consent", "Hair by Gashi", "Remembers your consent to show Planway's booking window", "Necessary (local storage)", "12 months"],
+        ["PHPSESSID", "Planway", "Session cookie for the booking system", "Third party – only after consent", "Session"],
+        ["cookie_consent_level", "Planway", "Planway's own cookie choice", "Third party – only after consent", "See Planway"],
+        ["fbapc_…", "Meta (via Planway)", "Local storage set by a Meta script in Planway", "Third party – only after consent", "See Meta/Planway"],
+      ];
+  const heads = da ? ["Navn", "Udbyder", "Formål", "Kategori", "Varighed"] : ["Name", "Provider", "Purpose", "Category", "Duration"];
 
   return (
-    <div className="py-20 px-4">
-      <div className="container mx-auto max-w-4xl">
-        <SectionHeading
-          eyebrow="Juridisk"
-          title="Cookiepolitik"
-          subtitle="Hair by Gashi"
-        />
+    <LegalPage
+      eyebrow={da ? "Juridisk" : "Legal"}
+      title={da ? "Cookiepolitik" : "Cookie Policy"}
+      updated={da ? "Sidst opdateret: December 2026" : "Last updated: December 2026"}
+    >
+      <LegalSection title={da ? "Kort fortalt" : "In short"}>
+        <p>{da ? "Hjemmesiden bruger ingen statistik-, analyse- eller marketingcookies. Vi gemmer kun dine egne valg af sprog og tema samt dit eventuelle samtykke til Planway lokalt i din browser. Skrifttyper hentes fra vores egen server." : "The website uses no statistics, analytics or marketing cookies. We only store your own choice of language and theme, and any consent to Planway, locally in your browser. Fonts are served from our own server."}</p>
+        <p>{da ? "Planways bookingvindue på bookingsiden vises først, når du aktivt har givet samtykke. Planway indlæser egne cookies og indhold fra tredjeparter, herunder Meta (Facebook) og Google, som kan bruges til at drive bookingen, til statistik og til markedsføringssporing hos tredjeparterne. Du kan i stedet booke i et nyt vindue direkte hos Planway." : "Planway's booking window on the booking page is only shown after you actively consent. Planway loads its own cookies and content from third parties, including Meta (Facebook) and Google, which may be used to run the booking, for statistics and for marketing tracking by those third parties. You can book in a new window directly with Planway instead."}</p>
+        <p>{da ? "Vores hostingudbyder registrerer tekniske oplysninger som IP-adresse i serverlogs, uden cookies." : "Our hosting provider records technical information such as IP address in server logs, without cookies."}</p>
+      </LegalSection>
 
-        <div className="prose prose-lg dark:prose-invert max-w-none font-inter space-y-8">
-          <section>
-            <h2 className="font-playfair text-2xl mb-4">Hvad er cookies?</h2>
-            <p className="text-muted-foreground">
-              Cookies er små tekstfiler, som gemmes på din computer, tablet eller smartphone, når du besøger vores website. 
-              Cookies hjælper os med at huske dine præferencer og forbedre din oplevelse på siden.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-playfair text-2xl mb-4">Typer af cookies vi bruger</h2>
-            
-            <h3 className="font-playfair text-xl mb-2 mt-6">Nødvendige cookies</h3>
-            <p className="text-muted-foreground">
-              Disse cookies er essentielle for at websitet kan fungere korrekt. De gemmer dine præferencer for sprog og tema 
-              og kan ikke slås fra.
-            </p>
-
-            <h3 className="font-playfair text-xl mb-2 mt-6">Funktionelle cookies</h3>
-            <p className="text-muted-foreground">
-              Funktionelle cookies hjælper os med at huske dine valg og tilpasse din oplevelse. 
-              De forbedrer funktionaliteten og personaliseringen af websitet.
-            </p>
-
-            <h3 className="font-playfair text-xl mb-2 mt-6">Statistiske cookies</h3>
-            <p className="text-muted-foreground">
-              Vi bruger Google Analytics til at indsamle anonyme statistikker om, hvordan besøgende bruger vores website. 
-              Disse cookies aktiveres kun efter dit samtykke. De hjælper os med at forbedre websitets indhold og brugeroplevelse.
-            </p>
-
-            <h3 className="font-playfair text-xl mb-2 mt-6">Marketing cookies</h3>
-            <p className="text-muted-foreground">
-              Marketing cookies bruges til at spore besøgende på tværs af websites for at vise relevante annoncer. 
-              Disse cookies aktiveres kun efter dit samtykke.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-playfair text-2xl mb-4">Lagringsperioder</h2>
-            <p className="text-muted-foreground">
-              Cookies har forskellige lagringsperioder afhængigt af deres formål:
-            </p>
-            <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
-              <li><strong>Session cookies:</strong> Slettes når du lukker browseren</li>
-              <li><strong>Vedvarende cookies:</strong> Gemmes i op til 2 år</li>
-              <li><strong>Google Analytics cookies:</strong> Op til 2 år</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="font-playfair text-2xl mb-4">Sådan trækker du samtykke tilbage</h2>
-            <p className="text-muted-foreground">
-              Du kan til enhver tid trække dit samtykke tilbage eller slette cookies via din browsers indstillinger:
-            </p>
-            <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
-              <li><strong>Chrome:</strong> Indstillinger → Privatliv og sikkerhed → Cookies</li>
-              <li><strong>Firefox:</strong> Indstillinger → Privatliv og sikkerhed → Cookies og webstedsdata</li>
-              <li><strong>Safari:</strong> Præferencer → Privatliv → Administrer webstedsdata</li>
-              <li><strong>Edge:</strong> Indstillinger → Cookies og webstedstilladelser</li>
-            </ul>
-            <p className="text-muted-foreground mt-4">
-              Bemærk at sletning af cookies kan påvirke din oplevelse på websitet.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-playfair text-2xl mb-4">Databehandlere</h2>
-            <p className="text-muted-foreground">
-              Følgende tredjeparter behandler data på vegne af Hair by Gashi:
-            </p>
-            <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
-              <li><strong>ShaqX:</strong> Webudvikling og teknisk databehandling (<a href="https://shaqx.com" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">shaqx.com</a>)</li>
-              <li><strong>Netlify:</strong> Hosting af website</li>
-              <li><strong>Google:</strong> Analytics (kun ved samtykke)</li>
-            </ul>
-          </section>
-
-          <section className="border-t border-border pt-8">
-            <h2 className="font-playfair text-2xl mb-4">Kontakt</h2>
-            <p className="text-muted-foreground">
-              Har du spørgsmål til vores cookiepolitik, er du velkommen til at kontakte os:
-            </p>
-            <address className="not-italic text-muted-foreground mt-4 space-y-1">
-              <p><strong>Hair by Gashi</strong></p>
-              <p>Boulevarden 22, 9000 Aalborg</p>
-              <p>Email: Hairbygranit@hotmail.com</p>
-              <p>CVR: 43421212</p>
-            </address>
-          </section>
-
-          <p className="text-sm text-muted-foreground pt-4">
-            Sidst opdateret: December 2025
-          </p>
+      <LegalSection title={da ? "Cookie- og lagringsoversigt" : "Cookie and storage declaration"}>
+        <div className="overflow-x-auto not-prose">
+          <table className="w-full text-sm border border-border font-inter">
+            <thead className="bg-muted/30 text-foreground">
+              <tr>{heads.map((h) => <th key={h} className="text-left p-3 border-b border-border font-semibold">{h}</th>)}</tr>
+            </thead>
+            <tbody className="text-muted-foreground">
+              {rows.map((r) => (
+                <tr key={r[0]} className="border-b border-border align-top">
+                  {r.map((c, i) => <td key={i} className={`p-3 ${i === 0 ? "font-mono text-xs text-foreground" : ""}`}>{c}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </div>
-    </div>
+        <p className="text-sm">{da ? "Sprog og tema gemmes kun, fordi du selv vælger dem, og kræver derfor ikke samtykke. Formål og varighed for Planways og Metas elementer fastsættes af dem. Se " : "Language and theme are only stored because you choose them yourself, so they do not require consent. The purpose and duration of Planway's and Meta's items are set by them. See "}{ext("https://www.planway.com", "planway.com")}.</p>
+      </LegalSection>
+
+      <LegalSection id="samtykke" title={da ? "Dit samtykke" : "Your consent"}>
+        {planwayConsent ? (
+          <>
+            <p>{da ? "Du har givet samtykke til at vise Planways bookingvindue" : "You have consented to showing Planway's booking window"}{consentTimestamp ? ` (${new Date(consentTimestamp).toLocaleDateString(da ? "da-DK" : "en-GB")})` : ""}.</p>
+            <Button onClick={revokePlanwayConsent} className="bg-gold text-gold-foreground hover:bg-gold/90 font-inter font-medium min-h-[44px]">
+              {da ? "Træk samtykke tilbage" : "Withdraw consent"}
+            </Button>
+            <p className="text-sm">{da ? "Når du trækker samtykket tilbage, indlæses bookingvinduet ikke længere. Cookies, Planway allerede har sat, kan du slette i din browsers indstillinger." : "When you withdraw consent, the booking window is no longer loaded. Cookies Planway has already set can be deleted in your browser settings."}</p>
+          </>
+        ) : (
+          <p>{da ? "Du har ikke givet samtykke til Planways bookingvindue. Der er derfor ikke indlæst cookies fra tredjeparter via hjemmesiden." : "You have not consented to Planway's booking window, so no third-party cookies have been loaded via the website."}</p>
+        )}
+      </LegalSection>
+
+      <LegalSection title={da ? "Spørgsmål" : "Questions"}>
+        <p>{da ? "Kontakt os på " : "Contact us at "}<a href="mailto:Hairbygranit@hotmail.com" className="text-gold hover:underline">Hairbygranit@hotmail.com</a>{da ? " eller 26 23 22 49." : " or 26 23 22 49."}</p>
+      </LegalSection>
+    </LegalPage>
   );
 };
 

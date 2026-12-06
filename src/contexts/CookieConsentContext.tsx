@@ -1,146 +1,75 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 
-export interface CookieConsent {
-  necessary: true;
-  functional: boolean;
-  analytics: boolean;
-  marketing: boolean;
+/**
+ * Consent for loading the third-party Planway booking iframe.
+ * Planway loads its own cookies and third-party scripts (incl. Meta/Facebook and Google),
+ * so the iframe is only rendered after the visitor actively opts in.
+ * The site itself sets no other non-essential cookies or trackers.
+ */
+const CONSENT_KEY = "planway-consent";
+const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000; // 12 months
+const LEGACY_KEYS = ["cookie-consent", "prices-open-section"];
+
+interface StoredConsent {
+  granted: true;
   timestamp: string;
 }
 
 interface CookieConsentContextType {
-  consent: CookieConsent | null;
-  hasConsented: boolean;
-  showBanner: boolean;
-  showSettings: boolean;
-  acceptAll: () => void;
-  acceptNecessary: () => void;
-  savePreferences: (preferences: Omit<CookieConsent, "necessary" | "timestamp">) => void;
-  openSettings: () => void;
-  closeSettings: () => void;
-  resetConsent: () => void;
+  planwayConsent: boolean;
+  consentTimestamp: string | null;
+  grantPlanwayConsent: () => void;
+  revokePlanwayConsent: () => void;
 }
 
 const CookieConsentContext = createContext<CookieConsentContextType | undefined>(undefined);
 
-const CONSENT_KEY = "cookie-consent";
+const readConsent = (): StoredConsent | null => {
+  try {
+    const raw = localStorage.getItem(CONSENT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as StoredConsent;
+    if (!parsed.granted || Date.now() - new Date(parsed.timestamp).getTime() > CONSENT_MAX_AGE_MS) {
+      localStorage.removeItem(CONSENT_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+};
 
 export const CookieConsentProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [consent, setConsent] = useState<CookieConsent | null>(null);
-  const [showBanner, setShowBanner] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
+  const [consent, setConsent] = useState<StoredConsent | null>(() =>
+    typeof window !== "undefined" ? readConsent() : null
+  );
 
-  // Load consent from localStorage on mount
   useEffect(() => {
-    const stored = localStorage.getItem(CONSENT_KEY);
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored) as CookieConsent;
-        setConsent(parsed);
-        setShowBanner(false);
-        
-        // Load analytics if consented
-        if (parsed.analytics) {
-          loadGoogleAnalytics();
-        }
-      } catch {
-        setShowBanner(true);
-      }
-    } else {
-      // Show banner immediately if no consent stored
-      setShowBanner(true);
+    try {
+      LEGACY_KEYS.forEach((k) => localStorage.removeItem(k));
+    } catch {
+      /* ignore */
     }
   }, []);
 
-  const loadGoogleAnalytics = useCallback(() => {
-    // Only load if not already loaded
-    if (document.querySelector('script[src*="googletagmanager"]')) return;
-
-    // Replace GA_MEASUREMENT_ID with actual ID when available
-    const GA_ID = "G-XXXXXXXXXX"; // TODO: Replace with actual GA ID
-    
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-    document.head.appendChild(script);
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag(...args: unknown[]) {
-      window.dataLayer.push(args);
-    }
-    gtag("js", new Date());
-    gtag("config", GA_ID);
+  const grantPlanwayConsent = useCallback(() => {
+    const value: StoredConsent = { granted: true, timestamp: new Date().toISOString() };
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
+    setConsent(value);
   }, []);
 
-  const saveConsent = useCallback((newConsent: CookieConsent) => {
-    localStorage.setItem(CONSENT_KEY, JSON.stringify(newConsent));
-    setConsent(newConsent);
-    setShowBanner(false);
-    setShowSettings(false);
-
-    if (newConsent.analytics) {
-      loadGoogleAnalytics();
-    }
-  }, [loadGoogleAnalytics]);
-
-  const acceptAll = useCallback(() => {
-    const newConsent: CookieConsent = {
-      necessary: true,
-      functional: true,
-      analytics: true,
-      marketing: true,
-      timestamp: new Date().toISOString(),
-    };
-    saveConsent(newConsent);
-  }, [saveConsent]);
-
-  const acceptNecessary = useCallback(() => {
-    const newConsent: CookieConsent = {
-      necessary: true,
-      functional: false,
-      analytics: false,
-      marketing: false,
-      timestamp: new Date().toISOString(),
-    };
-    saveConsent(newConsent);
-  }, [saveConsent]);
-
-  const savePreferences = useCallback((preferences: Omit<CookieConsent, "necessary" | "timestamp">) => {
-    const newConsent: CookieConsent = {
-      necessary: true,
-      ...preferences,
-      timestamp: new Date().toISOString(),
-    };
-    saveConsent(newConsent);
-  }, [saveConsent]);
-
-  const openSettings = useCallback(() => {
-    setShowSettings(true);
-  }, []);
-
-  const closeSettings = useCallback(() => {
-    setShowSettings(false);
-  }, []);
-
-  const resetConsent = useCallback(() => {
+  const revokePlanwayConsent = useCallback(() => {
     localStorage.removeItem(CONSENT_KEY);
     setConsent(null);
-    setShowBanner(true);
   }, []);
 
   return (
     <CookieConsentContext.Provider
       value={{
-        consent,
-        hasConsented: consent !== null,
-        showBanner,
-        showSettings,
-        acceptAll,
-        acceptNecessary,
-        savePreferences,
-        openSettings,
-        closeSettings,
-        resetConsent,
+        planwayConsent: consent !== null,
+        consentTimestamp: consent?.timestamp ?? null,
+        grantPlanwayConsent,
+        revokePlanwayConsent,
       }}
     >
       {children}
@@ -150,15 +79,6 @@ export const CookieConsentProvider: React.FC<{ children: React.ReactNode }> = ({
 
 export const useCookieConsent = () => {
   const context = useContext(CookieConsentContext);
-  if (!context) {
-    throw new Error("useCookieConsent must be used within CookieConsentProvider");
-  }
+  if (!context) throw new Error("useCookieConsent must be used within CookieConsentProvider");
   return context;
 };
-
-// Extend window for dataLayer
-declare global {
-  interface Window {
-    dataLayer: unknown[];
-  }
-}

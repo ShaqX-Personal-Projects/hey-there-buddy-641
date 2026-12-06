@@ -11,7 +11,6 @@ import Layout from "./components/Layout";
 import AnimatedLayout from "./components/AnimatedLayout";
 import ScrollToTop from "./components/ScrollToTop";
 import PageTransition from "./components/PageTransition";
-import CookieConsent from "./components/CookieConsent";
 import { AnimatePresence } from "framer-motion";
 
 // Lazy load all pages for code splitting
@@ -78,7 +77,6 @@ const App = () => (
                 <Layout>
                   <AnimatedRoutes />
                 </Layout>
-                <CookieConsent />
               </AnimatedLayout>
             </BrowserRouter>
           </TooltipProvider>
