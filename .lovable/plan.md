@@ -1,63 +1,67 @@
 # Plan: Juridisk gennemgang og opdatering af Hair by Gashi
 
-Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De endelige tekster bør godkendes af ejeren og gerne en rådgiver. Forhold markeret "Kræver ejer" skal bekræftes, før de skrives ind.
+Planen bygger på en teknisk gennemgang af koden og Planway-siden. Det er ikke juridisk rådgivning. Punkter markeret **[EJER]** skal bekræftes af virksomhedsejeren, før teksten skrives ind. Kan noget ikke bekræftes, bruges neutrale formuleringer uden datoer, aftaler eller rutiner, der ikke er dokumenteret.
 
-## Hvad hjemmesiden faktisk gør
+## Faktisk funktion (verificeret)
 
-| Område | Faktisk funktion |
+| Område | Fund |
 |---|---|
 | Kontaktformular | Fjernet. Ingen indsamling via hjemmesiden. |
-| Nyhedsbrev/markedsføring | Findes ikke nogen steder i koden. |
-| Google Analytics | Ikke reelt aktivt. Måle-ID er pladsholderen `G-XXXXXXXXXX`, men scriptet hentes fra Google efter "Accepter alle". |
-| Marketingcookies | Ingen marketingscripts. Kategorien findes kun i banneret. |
-| "Funktionelle" cookies | Kategorien styrer intet. |
-| Lokal lagring (localStorage) | `theme`, `language`, `cookie-consent` (valg + tidspunkt), `prices-open-section` (åben prissektion). sessionStorage bruges ikke længere. |
-| Google Fonts | Hentes fra Googles servere ved hvert besøg, uden samtykke (besøgendes IP sendes til Google). |
-| Planway | Iframe på /booking indlæses uden samtykke og viser sit eget cookiebanner. Planway indsamler bookingdata. |
-| Hosting | Det offentlige site hostes på Netlify via ShaqX. Lovable bruges kun til udvikling og preview, så Lovables statistik og hostingcookie gælder ikke for hairbygashi.dk. |
+| Nyhedsbrev/markedsføring | Findes ikke. |
+| Google Analytics | Ikke rigtigt sat op (pladsholder-ID). Fjernes helt (besluttet). |
+| Google Fonts | Hentes fra Google ved hvert besøg, så besøgendes IP sendes til Google. |
+| localStorage (egen) | `theme`, `language`, `cookie-consent`, `prices-open-section`. sessionStorage bruges ikke. |
+| Hosting | Netlify via ShaqX' konto. Netlify behandler IP-adresser i serverlogs. |
+| **Planway-iframe** (testet uden samtykke) | Sætter cookies `PHPSESSID` (session) og `cookie_consent_level`. Gemmer `fbapc_262732357547970` i localStorage. Kontakter **connect.facebook.net** (Meta), Google Maps/Fonts, www.google.com, stats.planway.com og flere CDN'er, alt sammen før der er givet samtykke. |
 
-## Fund
+## Fund og løsninger
 
 ### Kritisk
-1. **Påstand om databehandleraftaler** – PrivacyPolicy.tsx. Siden siger, at der er indgået aftaler med alle databehandlere. Det er ikke dokumenteret (GDPR art. 28). Ejeren går ud fra, at der er en aftale med Planway, men den er ikke dokumenteret. Løsning: fjern den generelle påstand. Siden nævner kun databehandlerne og deres roller. Ejeren anbefales at finde Planways aftale og indgå skriftlige aftaler med ShaqX og Netlify (Netlify har en standard-DPA).
-2. **Modstridende afbudsvilkår** – TermsConditions.tsx (24 t, 100 %, Planway/telefon/e-mail) mod booking-teksterne i dictionaries.ts (48 t, 50 %, udeblivelse 100 %) og Kontakt/Booking (kun telefon). Det er vildledende efter markedsføringsloven og forbrugeraftaleloven. Besluttet regel: afbud skal ske telefonisk på 26 23 22 49 senest 12 timer før aftalen. Ellers forbeholder salonen sig retten til at opkræve fuld pris (gælder også udeblivelse). Den skal stå ens i handelsbetingelserne, i booking-politikkortene (da/en) og i noterne på kontakt- og bookingsiden.
-3. **Google-script uden reel funktion** – CookieConsentContext.tsx. Besluttet: GA fjernes helt (script, samtykkekategori og omtale i politikkerne).
+1. **Planway-iframen indlæser Facebook-sporing før samtykke.** Det sker på /booking, fordi iframen indlæses automatisk. Relevant regel: cookiebekendtgørelsen § 3 og Datatilsynets vejledning. Det er et lovkrav. Løsning: iframen indlæses først, når besøgende klikker "Vis booking her" i en pladsholder i samme design. Teksten forklarer, at Planway og deres tredjeparter (bl.a. Meta) kan sætte cookies. Valget huskes. Knappen "Åbn booking i nyt vindue" forbliver som alternativ. Selve bookingfunktionen ændres ikke. **[EJER]** Ejeren bør bede Planway slå Facebook-pixel fra eller bekræfte deres samtykkeopsætning.
+2. **Påstand om databehandleraftaler** – PrivacyPolicy.tsx. Ikke dokumenteret (GDPR art. 28). Løsning: fjern påstanden. Beskriv rollerne: Planway er databehandler for bookingdata. ShaqX er databehandler for drift og hosting (behandler bl.a. IP-adresser via hosting), også uden adgang til bookingdata. Netlify er underdatabehandler til ShaqX. **[EJER]** Find Planways aftale. Indgå en aftale med ShaqX, som dækker Netlify som underdatabehandler.
+3. **Modstridende afbudsvilkår** – TermsConditions.tsx og dictionaries.ts (booking.policies). Besluttet af ejer: afbud telefonisk på 26 23 22 49 senest 12 timer før, ellers kan fuld pris opkræves (også ved udeblivelse). Rimelighed: 12 timer er en kort frist, og fuld pris svarer til salonens tabte tid. Det vurderes som proportionalt, men formuleres som "forbeholder sig retten til" og med forbehold for force majeure (f.eks. akut sygdom). Vilkårene vises over booking-iframen og linkes, så de ses før en bindende booking. **[EJER]** Ejeren bekræfter formuleringen.
 
 ### Høj
-4. **Google Fonts sender IP-adresse uden samtykke** – index.html. Løsning: læg skrifttyperne på egen server, så designet er uændret. Det er en anbefaling, jf. Datatilsynets praksis om tredjepartsindhold.
-5. **Banneret har kategorier uden indhold** (funktionel, marketing) – CookieSettings.tsx, CookieConsent.tsx. Da GA fjernes, er der ingen valgfrie cookies tilbage. Banneret og indstillingerne erstattes af en diskret, lukbar oplysning om nødvendig lagring med link til cookiepolitikken, i samme design. Footer-linket "Cookieindstillinger" bliver til et link til cookiepolitikken.
-6. **Tilbagetrækning stopper ikke sporing.** Det løses ved, at GA fjernes. Gamle `cookie-consent`-værdier i browseren ryddes én gang.
-7. **Privatlivspolitikken beskriver ikke-eksisterende behandling**: kontaktformular, nyhedsbreve/markedsføring og "anonymiseret" GA. Løsning: fjern det. Tilføj, at tidligere modtagne henvendelser fra den gamle formular kun gemmes, så længe de er nødvendige for at besvare dem, og derefter slettes.
-8. **"Bookinghistorik 5 år (lovkrav)" er forkert.** Bogføringsloven gælder kun regnskabsbilag. Løsning: fjern "lovkrav". Skriv, at bookingoplysninger opbevares i Planway, så længe kundeforholdet er aktivt eller det er nødvendigt for at håndtere bookingen, og slettes derefter efter Planways sletterutiner. Regnskabsbilag opbevares i 5 år (bogføringsloven). Ejeren anbefales at tjekke Planways faktiske sletteindstillinger.
-9. **Rettigheder mangler "Begrænsning af behandling"** (art. 18), og klage til Datatilsynet mangler kontaktoplysninger. Løsning: tilføj begge.
-10. **Planway-oplysninger er upræcise.** Planway er databehandler for bookingdata (navn, telefon, e-mail, behandling, tid, noter). Løsning: beskriv dataene konkret og henvis til Planways egen politik for cookies i iframen.
+4. **Google Fonts** – index.html. Løsning: skrifttyperne lægges på egen server. Samme skrifttyper og samme design.
+5. **Cookiebanner.** Når GA fjernes, bruger hjemmesiden selv kun præferencelagring. Banneret fjernes og erstattes af samtykke-pladsholderen ved Planway (punkt 1). Footer-linket "Cookieindstillinger" giver mulighed for at trække Planway-samtykket tilbage. Iframen fjernes så igen, og valget slettes. Den gamle `cookie-consent`-nøgle ryddes.
+6. **Privatlivspolitikken beskriver ikke-eksisterende behandling** (kontaktformular, nyhedsbreve, "anonymiseret" GA). Løsning: fjern det. Tidligere formularhenvendelser: ingen opfundet frist. Brug kriteriet "opbevares kun, så længe det er nødvendigt for at besvare og dokumentere henvendelsen". **[EJER]** Bekræft eller angiv konkret frist.
+7. **"Bookinghistorik 5 år (lovkrav)" er forkert.** Løsning: fjern "lovkrav". Brug kriteriet "så længe det er nødvendigt for at administrere bookinger og kundeforholdet". Regnskabsbilag opbevares i 5 år efter bogføringsloven. Ingen påstand om Planways sletterutiner. **[EJER]** Tjek Planways sletteindstillinger og angiv evt. en konkret periode.
+8. **Rettigheder** – tilføj begrænsning af behandling (art. 18) og Datatilsynets kontaktoplysninger.
+9. **Planway-data** beskrives konkret: navn, telefon, e-mail, behandling, tidspunkt og eventuelle noter. Der henvises til Planways egen privatlivs- og cookiepolitik.
 
 ### Mellem
-11. **Databehandlerlisten** skal afspejle virkeligheden. ShaqX er kun databehandler, hvis ShaqX har adgang til persondata. Google fjernes fra listen. Besluttet liste: Planway (booking), ShaqX (udvikling og hostingadministration) og Netlify (hosting, amerikansk selskab med overførsel under EU-US Data Privacy Framework).
-12. **Retsgrundlag** skal passe til formålene: aftale (booking), retlig forpligtelse (bogføring); samtykke bruges ikke længere. "Legitim interesse" fjernes eller begrundes.
-13. **Cookiepolitikken er generisk.** Løsning: lav en konkret tabel med navn, udbyder, formål, kategori og varighed, kun for de faktiske elementer ovenfor. Netlifys tekniske serverlogs nævnes kort under hosting. Sprog og tema klassificeres som nødvendige/præference uden samtykke (brugeranmodet funktion, cookiebekendtgørelsen § 4, stk. 2).
-14. **Reklamation inden for 48 timer** må ikke begrænse den lovbestemte reklamationsret. Efter købeloven gælder 2 år, og kunden skal reklamere inden rimelig tid. Løsning: behold 48 timer som en opfordring og tilføj et forbehold om de ufravigelige rettigheder.
-15. **Ansvarsfraskrivelser** omformuleres, så de ikke udelukker ansvar for egen fejl.
-16. **Klagemulighed mangler**: Nævnenes Hus, Forbrugerklagenævnet og EU's klageportal. Løsning: tilføj.
-17. **Fortrydelsesret** (forbrugeraftaleloven § 18, stk. 2, nr. 12): Fortrydelsesret gælder ikke for tjenester med en bestemt dato, f.eks. en frisørtid. § 20 a om en digital fortrydelsesfunktion er formentlig ikke relevant. Ikkrafttrædelsen 19. juni 2026 kan jeg ikke bekræfte og vil tjekke den på Retsinformation, før teksten skrives. Løsning: én sætning, der skiller telefonisk afbud fra lovbestemt fortrydelsesret. Ingen ny funktion.
-18. **Afbudsvilkår vises ikke i Planway-flowet.** Løsning: kort note og link til betingelserne lige over iframen (udvider den eksisterende note).
+10. **Behandlingsgrundlag** – aftale (art. 6.1.b) for booking. Retlig forpligtelse (6.1.c) for bogføring. Legitim interesse (6.1.f) bevares for teknisk drift og sikkerhed (serverlogs, IP), for besvarelse af henvendelser pr. telefon/e-mail/Instagram og for håndtering af afbud. Samtykke (6.1.a) for indlæsning af Planway-iframen.
+11. **Overførsel uden for EU/EØS** – Netlify (USA). Netlifys certificering under EU-US Data Privacy Framework kontrolleres på dataprivacyframework.gov ved implementering. Er den ikke aktiv, beskrives EU's standardkontraktbestemmelser i stedet. Meta-overførsel via Planway nævnes. **[UVERIFICERET indtil kontrol]**
+12. **Konkret cookiedeklaration** (navn, udbyder, formål, kategori, varighed), kun med faktiske elementer:
+    - `theme`, `language` – Hair by Gashi – husker et valg, brugeren selv har truffet – præference (undtaget, fordi brugeren har bedt om det, jf. § 4, stk. 2) – indtil sletning.
+    - `prices-open-section` – Hair by Gashi – husker åben prissektion – præference (vurderes undtaget som funktion, brugeren har anmodet om; **alternativt fjernes lagringen**, da den er uden reel værdi) – indtil sletning. **[EJER]** vælg.
+    - Samtykke-nøgle til Planway – Hair by Gashi – husker samtykke – nødvendig – 12 måneder.
+    - Planway: `PHPSESSID` (session), `cookie_consent_level` (Planways eget), `fbapc_…` (Meta, localStorage) – tredjepart – kun efter samtykke. Varighed og formål for Planways elementer angives ikke ud over det verificerede. Der henvises til Planway.
+13. **Reklamation** – frisørbehandling er en tjenesteydelse. Købelovens 2 år nævnes ikke. Tekst: kunden opfordres til at kontakte salonen hurtigst muligt og gerne inden 48 timer, så fejlen kan vurderes og rettes. Det begrænser ikke kundens rettigheder efter dansk rets almindelige regler for tjenesteydelser.
+14. **Ansvarsfraskrivelser** omformuleres, så de ikke udelukker ansvar for salonens egne fejl.
+15. **Klageadgang** – Nævnenes Hus / Forbrugerklagenævnet (forbrug.dk / naevneneshus.dk). EU's ODR-portal nævnes ikke.
+16. **Fortrydelsesret og § 20 a.** Det afhænger af, om bookingen i Planway er en bindende fjernsalgsaftale. Det er den sandsynligvis, da afbudsgebyr kan opkræves. Undtagelsen i § 18, stk. 2, nr. 12 gælder fritidsrelaterede ydelser med en bestemt dato, og det er usikkert, om en frisørtid er omfattet. Løsning: ved implementering kontrolleres § 18 og § 20 a på Retsinformation. Hvis fortrydelsesret kan gælde, beskrives den i betingelserne. Fortrydelse skal være muligt via en digital funktion (§ 20 a), f.eks. Planways afbestillingsfunktion, hvis den findes, ellers en e-mailadresse. Telefonisk afbud adskilles tydeligt som den almindelige procedure. **[EJER]** Ejeren tjekker, om Planway har en online afbestillingsfunktion. Ingen ny funktion bygges, før det er afklaret.
 
 ### Lav
-19. **Ensretning** af virksomhedsoplysninger (navn, CVR 43421212, adresse, telefon, e-mail) på alle juridiske sider, footer og JSON-LD.
-20. **Ny revisionsdato** "December 2026" på alle tre sider.
-21. **Engelske versioner af de juridiske sider mangler.** De er hardcodet på dansk. Løsning: valgfrit, se nedenfor.
-22. **Rester**: `prevent-fouc.ts` bruger 'system'-tema, som ikke længere findes. Det ryddes op.
+17. **Engelske versioner** af privatlivspolitik, cookiepolitik og handelsbetingelser, der skifter med sprogvælgeren og har samme indhold.
+18. **Ensretning** af firmaoplysninger (Hair by Gashi, Granit Gashi, CVR 43421212, Boulevarden 22, 9000 Aalborg, 26 23 22 49, Hairbygranit@hotmail.com) på juridiske sider, footer, kontakt og JSON-LD.
+19. **Revisionsdato** "December 2026" på alle tre sider.
+20. **Rester:** 'system'-tema i prevent-fouc.ts ryddes.
 
 ## Rækkefølge
-1. Ret samtykke-/teknik: GA, banner-kategorier, fonts lokalt.
-2. Omskriv privatlivspolitik, cookiepolitik og handelsbetingelser.
-3. Ensret booking-politikkort, kontakt/booking-noter og footer.
-4. Tjek mobil/desktop, uændret design, SEO og booking.
+1. Teknik: fjern GA og banner, Planway-samtykke-pladsholder, lokale fonts.
+2. Omskriv de tre juridiske sider på dansk og engelsk.
+3. Ensret booking-politikkort, kontakt/booking-noter, footer og JSON-LD.
+4. Sluttest (se nedenfor).
+
+## Sluttest
+- Netværkslog på alle sider: ingen kald til googletagmanager, google-analytics, fonts.googleapis eller fonts.gstatic.
+- Før samtykke på /booking: ingen Planway- eller Facebook-kald, ingen Planway-cookies.
+- Efter samtykke: booking-iframen virker. Ved tilbagetrækning: iframen fjernes og valget slettes.
+- localStorage indeholder kun de deklarerede nøgler.
+- Mobil/tablet/desktop i begge sprog. Design, SEO og navigation uændret.
 
 ## Tekniske detaljer
-- Filer: PrivacyPolicy.tsx, CookiePolicy.tsx, TermsConditions.tsx, CookieConsentContext.tsx, CookieSettings.tsx, CookieConsent.tsx, dictionaries.ts (booking.policies), index.html (fonts), Booking.tsx, lib/prevent-fouc.ts.
-- Fonts via `@fontsource/playfair-display` + `@fontsource/inter`, Google-links fjernes.
-- Hukommelse "Data Processors" opdateres til den faktiske liste.
-
-## Valgfrie idéer
-- Engelske versioner af de tre juridiske sider.
+- Filer: PrivacyPolicy.tsx, CookiePolicy.tsx, TermsConditions.tsx (tekst flyttes til dictionaries.ts da/en), CookieConsentContext.tsx (forenkles til Planway-samtykke), CookieConsent.tsx/CookieSettings.tsx (fjernes/erstattes), Footer.tsx, Booking.tsx, dictionaries.ts, index.html, lib/prevent-fouc.ts.
+- Fonts via `@fontsource/playfair-display` og `@fontsource/inter`.
+- Hukommelse om databehandlere og cookie-regler opdateres.
