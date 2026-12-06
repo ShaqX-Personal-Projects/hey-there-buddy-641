@@ -1,68 +1,70 @@
-import { PricesPageData } from "@/types/cms";
+type T = { da: string; en: string };
+export interface PriceRow { name: T; price: T; duration?: number; description?: T }
+export interface PriceGroup { category: T; items: PriceRow[] }
 
-export const pricesPageData: PricesPageData = {
-  categories: [
-    {
-      category: "Herre Klip",
-      items: [
-        { name: "Herreklip", duration: 30, fromPriceDKK: 200, description: "En \"All Around\" klipning" },
-        { name: "Skinfade", duration: 30, fromPriceDKK: 200, description: "Her fokuser vi kun på skinfade" },
-        { name: "Skæg Barbering + Line Up", duration: 30, fromPriceDKK: 150, description: "Stand Alone Skæg barbering og trimning" },
-        { name: "Den Fulde Pakke", duration: 90, fromPriceDKK: 500, description: "Her får du den fulde oplevelse over 1,5 time. Inkludere: Skinfade, Herreklip, Skæg, Vask og Føn, Styling, Ret Bryn, Hårfjerning med voks" },
-        { name: "Hold Bookning for Den Fulde Pakke", duration: 240, fromPriceDKK: 2000, description: "Gælder for 4 personer. Uden skinfade koster det 400,- kr mindre. 400,- kr + 1 Time ekstra pr person" },
-        { name: "Permanent Krøller", duration: 60, fromPriceDKK: 850, description: "Inklusiv Styling. Prisen varier efter hårets længde (650 - 1250 kr)" },
-      ],
-    },
-    {
-      category: "Dame Klip",
-      items: [
-        { name: "Dame Klip", duration: 60, fromPriceDKK: 450 },
-        { name: "Permanent Krøller + Klipning & Styling", duration: 60, fromPriceDKK: 1225, description: "Prisen er mellem 1225 - 1725,- kr efter hårets længde" },
-      ],
-    },
-    {
-      category: "Dame Farvning",
-      items: [
-        { name: "Bundfarve Touch-up + Let Føn", duration: 30, fromPriceDKK: 350 },
-        { name: "Helfarve + Styling", duration: 60, fromPriceDKK: 650, description: "Prisen er mellem 650 - 1150,- kr efter hårets længde" },
-        { name: "Bundfarve + Let føn", duration: 60, fromPriceDKK: 550 },
-        { name: "Gloss + Let Føn", duration: 60, fromPriceDKK: 550, description: "Prisen er mellem 550 - 950,- kr efter hårets længde" },
-        { name: "Striber Touch-up + Let føn", duration: 60, fromPriceDKK: 575 },
-        { name: "Striber + Styling", duration: 60, fromPriceDKK: 650, description: "Prisen er mellem 650 - 1550,- kr efter hårets længde" },
-        { name: "Babylights Touch-up + Let Føn", duration: 60, fromPriceDKK: 950 },
-        { name: "Balayage Touch-up + Gloss & Styling", duration: 60, fromPriceDKK: 1150, description: "Prisen er mellem 1150 - 1450,- kr efter hårets længde" },
-        { name: "Ombre Colormelting + Styling", duration: 60, fromPriceDKK: 1150, description: "Prisen er mellem 1150 - 1550,- kr efter hårets længde" },
-        { name: "Babylights + Styling", duration: 60, fromPriceDKK: 1250, description: "Prisen er mellem 1250 - 1550,- kr efter hårets længde" },
-        { name: "Striber i hele bunden + Styling", duration: 60, fromPriceDKK: 1250 },
-        { name: "Balayage + Gloss & Styling", duration: 45, fromPriceDKK: 1450, description: "Prisen er mellem 1450 - 1950,- kr efter hårets længde" },
-      ],
-    },
-    {
-      category: "Behandlinger",
-      items: [
-        { name: "Farve, Protein, Hår kur + Styling", duration: 45, fromPriceDKK: 650 },
-        { name: "Olaplex Stand Alone + Let Føn", duration: 45, fromPriceDKK: 650 },
-      ],
-    },
-    {
-      category: "Ansigt",
-      items: [
-        { name: "Vippe- og brynfarve + Retning", duration: 30, fromPriceDKK: 175 },
-        { name: "Vippefarve", duration: 30, fromPriceDKK: 100 },
-        { name: "Ansigtsmaske", duration: 30, fromPriceDKK: 50 },
-        { name: "Brynfarve + Retning", duration: 30, fromPriceDKK: 125 },
-      ],
-    },
-  ],
-  note: [
-    "Alle priser er vejledende og afhænger af bekræftelse efter konsultation",
-    "Endelig pris afhænger af hårlængde, tæthed og tilstand",
-    "Vi bruger kun premium produkter og avancerede teknikker",
-    "Gratis konsultation inkluderet i alle farveservices",
-    "Depositum påkrævet for bookinger over 2.000 DKK",
-  ],
-  cta: {
-    label: "Book Consultation",
-    url: "/booking",
+const kr = (da: string, en = da) => ({ da: `${da} kr.`, en: `DKK ${en}` });
+const from = (n: string, en = n) => ({ da: `Fra ${n} kr.`, en: `From DKK ${en}` });
+
+export const priceCategories: PriceGroup[] = [
+  {
+    category: { da: "Herreklip og skæg", en: "Men's cuts & beard" },
+    items: [
+      { name: { da: "Herreklip", en: "Men's cut" }, price: from("200"), duration: 30 },
+      { name: { da: "Skinfade", en: "Skinfade" }, price: from("200"), duration: 30 },
+      { name: { da: "Skægbarbering + Line Up", en: "Beard shave + Line Up" }, price: from("150"), duration: 30 },
+      { name: { da: "Herreklip + Skæg", en: "Men's cut + Beard" }, price: kr("400") },
+      { name: { da: "Permanent krøller", en: "Perm curls" }, price: kr("900–1.800", "900–1,800") },
+      {
+        name: { da: "Den fulde pakke", en: "The full package" }, price: kr("500"), duration: 90,
+        description: {
+          da: "Skinfade, herreklip, skæg, vask og føn, styling, ret bryn og hårfjerning med voks.",
+          en: "Skinfade, men's cut, beard, wash and blow-dry, styling, brow shaping and waxing.",
+        },
+      },
+      {
+        name: { da: "Holdbooking – den fulde pakke (4 personer)", en: "Group booking – the full package (4 people)" },
+        price: kr("2.000", "2,000"),
+        description: {
+          da: "Uden skinfade: 1.600 kr. · Ekstra person: 400 kr.",
+          en: "Without skinfade: DKK 1,600 · Extra person: DKK 400",
+        },
+      },
+    ],
   },
-};
+  {
+    category: { da: "Farvebehandlinger", en: "Colour treatments" },
+    items: [
+      { name: { da: "Balayage + Gloss & Styling", en: "Balayage + Gloss & Styling" }, price: kr("1.450–1.950", "1,450–1,950") },
+      { name: { da: "Balayage Touch-up + Gloss & Styling", en: "Balayage Touch-up + Gloss & Styling" }, price: kr("1.150–1.450", "1,150–1,450") },
+      { name: { da: "Ombre Colormelting + Styling", en: "Ombre Colour Melting + Styling" }, price: kr("1.150–1.550", "1,150–1,550") },
+      { name: { da: "Babylights + Styling", en: "Babylights + Styling" }, price: kr("1.250–1.550", "1,250–1,550") },
+      { name: { da: "Babylights Touch-up + Let føn", en: "Babylights Touch-up + Light blow-dry" }, price: kr("950") },
+      { name: { da: "Striber + Styling", en: "Highlights + Styling" }, price: kr("650–1.550", "650–1,550") },
+      { name: { da: "Striber Touch-up + Let føn", en: "Highlights Touch-up + Light blow-dry" }, price: kr("575") },
+      { name: { da: "Striber i hele bunden + Styling", en: "Full root highlights + Styling" }, price: kr("1.250", "1,250") },
+      { name: { da: "Gloss + Let føn", en: "Gloss + Light blow-dry" }, price: kr("550–950") },
+      { name: { da: "Bundfarve + Let føn", en: "Root colour + Light blow-dry" }, price: kr("550") },
+      { name: { da: "Bundfarve Touch-up + Let føn", en: "Root colour Touch-up + Light blow-dry" }, price: kr("350") },
+      { name: { da: "Helfarve + Styling", en: "Full colour + Styling" }, price: kr("650–1.150", "650–1,150") },
+    ],
+  },
+  {
+    category: { da: "Hårpleje", en: "Hair care" },
+    items: [
+      { name: { da: "Olaplex Stand Alone + Let føn", en: "Olaplex Stand Alone + Light blow-dry" }, price: kr("650") },
+      { name: { da: "Farve, protein, hårkur + Styling", en: "Colour, protein, hair treatment + Styling" }, price: kr("650") },
+    ],
+  },
+  {
+    category: { da: "Ansigtsbehandlinger, bryn og vipper", en: "Face, brows & lashes" },
+    items: [
+      { name: { da: "Ansigtsmaske", en: "Face mask" }, price: kr("50") },
+      { name: { da: "Vippe- og brynfarve + Retning", en: "Lash & brow tint + Shaping" }, price: kr("175") },
+      { name: { da: "Vippefarve", en: "Lash tint" }, price: kr("100") },
+      { name: { da: "Brynfarve + Retning", en: "Brow tint + Shaping" }, price: kr("125") },
+      { name: { da: "Hårfjerning med voks", en: "Waxing" }, price: kr("100") },
+    ],
+  },
+];
+
+export const pricesCtaUrl = "/booking";

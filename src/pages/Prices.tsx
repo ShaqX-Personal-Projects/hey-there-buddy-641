@@ -1,7 +1,7 @@
 import { useState } from "react";
 import CTAButton from "@/components/CTAButton";
 import SectionHeading from "@/components/SectionHeading";
-import { pricesPageData } from "@/data/prices";
+import { priceCategories, pricesCtaUrl } from "@/data/prices";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSEO } from "@/hooks/useSEO";
 import {
@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/accordion";
 
 const Prices = () => {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
+  const lang = language === "en" ? "en" : "da";
   useSEO("prices");
   const [openSection, setOpenSection] = useState<string>("item-0");
 
@@ -40,6 +41,9 @@ const Prices = () => {
 
       <div className="py-20 px-4">
         <div className="container mx-auto max-w-6xl">
+          <p className="font-inter text-sm text-muted-foreground text-center max-w-3xl mx-auto mb-10 leading-relaxed">
+            {dict.prices.disclaimer}
+          </p>
           <Accordion 
             type="single" 
             collapsible 
@@ -47,8 +51,7 @@ const Prices = () => {
             onValueChange={setOpenSection}
             className="space-y-4 mb-12"
           >
-            {pricesPageData.categories.map((category, index) => {
-              const translatedCategory = dict.prices.priceData.categories[index];
+            {priceCategories.map((category, index) => {
               return (
                 <AccordionItem 
                   key={index} 
@@ -58,7 +61,7 @@ const Prices = () => {
                   <AccordionTrigger className="px-4 sm:px-6 py-4 sm:py-5 hover:no-underline hover:bg-muted/30 transition-colors">
                     <div className="text-left">
                       <h3 className="font-playfair text-lg sm:text-xl md:text-2xl font-semibold">
-                        {translatedCategory?.category || category.category}
+                        {category.category[lang]}
                       </h3>
                       <p className="font-inter text-xs sm:text-sm text-muted-foreground mt-1">
                         {dict.prices.startingPrices}
@@ -68,27 +71,28 @@ const Prices = () => {
                   <AccordionContent className="px-4 sm:px-6 pb-4 sm:pb-6">
                     <div className="space-y-3 sm:space-y-4 pt-2">
                       {category.items.map((item, itemIndex) => {
-                        const translatedItem = translatedCategory?.items[itemIndex];
                         return (
                           <div key={itemIndex} className="space-y-1">
                             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-4">
                               <div className="flex-1">
                                 <div className="flex items-baseline gap-2 flex-wrap">
                                   <span className="font-inter text-sm sm:text-base text-foreground font-medium">
-                                    {translatedItem?.name || item.name}
+                                    {item.name[lang]}
                                   </span>
-                                  <span className="font-inter text-xs text-muted-foreground">
-                                    {item.duration} min.
-                                  </span>
+                                  {item.duration && (
+                                    <span className="font-inter text-xs text-muted-foreground">
+                                      {item.duration} min.
+                                    </span>
+                                  )}
                                 </div>
                               </div>
                               <span className="font-inter text-sm text-gold font-medium whitespace-nowrap price-figure">
-                                fra {item.fromPriceDKK.toLocaleString()} kr
+                                {item.price[lang]}
                               </span>
                             </div>
-                            {(translatedItem?.description || item.description) && (
+                            {item.description && (
                               <p className="font-inter text-xs text-muted-foreground leading-relaxed">
-                                {translatedItem?.description || item.description}
+                                {item.description[lang]}
                               </p>
                             )}
                           </div>
@@ -113,7 +117,7 @@ const Prices = () => {
           </div>
 
           <div className="text-center">
-            <CTAButton href={pricesPageData.cta.url}>
+            <CTAButton href={pricesCtaUrl}>
               {dict.cta.bookAppointment}
             </CTAButton>
           </div>
