@@ -5,6 +5,7 @@ import { bookingPageData } from "@/data/booking";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSEO } from "@/hooks/useSEO";
 import { useState } from "react";
+import { Info } from "lucide-react";
 
 const Booking = () => {
   const { dict, language } = useLanguage();
@@ -58,6 +59,14 @@ const Booking = () => {
 
         {/* Planway Booking Iframe — wider on desktop */}
         <div className="container mx-auto max-w-7xl px-4 mb-16">
+          <div className="flex items-start sm:items-center justify-center gap-3 mb-4 px-4 py-3 border border-gold/30 rounded-sm bg-card/50">
+            <Info className="text-gold flex-shrink-0 mt-0.5 sm:mt-0" size={18} />
+            <p className="font-inter text-sm text-foreground">
+              {dict.booking.cancellationNotice.before}
+              <a href="tel:26232249" className="text-gold font-medium hover:underline whitespace-nowrap">26 23 22 49</a>
+              {dict.booking.cancellationNotice.after}
+            </p>
+          </div>
           <div className="relative border border-gold/20 rounded-sm overflow-hidden bg-card shadow-lg">
             {!iframeLoaded && (
               <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-background/95 backdrop-blur-sm">

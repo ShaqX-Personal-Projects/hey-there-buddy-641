@@ -168,15 +168,12 @@ export const dictionaries = {
       eyebrow: "Kom i Kontakt",
       title: "Kontakt",
       subtitle: "Vi vil elske at høre fra dig",
-      form: {
-        name: "Navn",
-        email: "E-mail",
-        message: "Besked",
-        messagePlaceholder: "Fortæl os om dine hårmål...",
-        submit: "Send Besked",
-        sending: "Sender...",
-        success: "Besked sendt",
-        successDescription: "Tak fordi du kontaktede os. Vi svarer inden for 24 timer.",
+      email: "E-mail",
+      cancellation: {
+        title: "Afbud og afbestilling",
+        before: "Afbud skal ske telefonisk på ",
+        after: " for at være gældende.",
+        call: "Ring nu",
       },
       location: "Beliggenhed",
       area: "Aalborg, Danmark",
@@ -192,6 +189,7 @@ export const dictionaries = {
     booking: {
       eyebrow: "Planlæg",
       title: "Book Din Tid",
+      cancellationNotice: { before: "Bemærk: Eventuel afbestilling skal ske telefonisk på ", after: " for at være gældende." },
       subtitle: "Oplev eksklusiv luksushårpleje i Aalborg",
       ctaSubtext: "Klik på knappen ovenfor for at få adgang til vores bookingsystem",
       policies: {
@@ -382,6 +380,7 @@ export const dictionaries = {
       followUs: "Følg Os",
       bookSection: {
         title: "Book Din Tid",
+      cancellationNotice: { before: "Bemærk: Eventuel afbestilling skal ske telefonisk på ", after: " for at være gældende." },
         text: "Oplev eksklusiv luksushårpleje. Kun efter aftale.",
         cta: "Book Nu",
       },
@@ -559,15 +558,12 @@ export const dictionaries = {
       eyebrow: "Get in Touch",
       title: "Contact",
       subtitle: "We'd love to hear from you",
-      form: {
-        name: "Name",
-        email: "Email",
-        message: "Message",
-        messagePlaceholder: "Tell us about your hair goals...",
-        submit: "Send Message",
-        sending: "Sending...",
-        success: "Message sent",
-        successDescription: "Thank you for contacting us. We'll respond within 24 hours.",
+      email: "Email",
+      cancellation: {
+        title: "Cancellations",
+        before: "Cancellations must be made by phone on ",
+        after: " to be valid.",
+        call: "Call now",
       },
       location: "Location",
       area: "Aalborg, Denmark",
@@ -583,6 +579,7 @@ export const dictionaries = {
     booking: {
       eyebrow: "Schedule",
       title: "Book Your Appointment",
+      cancellationNotice: { before: "Note: Any cancellation must be made by phone on ", after: " to be valid." },
       subtitle: "Experience exclusive luxury haircare in Aalborg",
       ctaSubtext: "Click the button above to access our booking system",
       policies: {
@@ -785,6 +782,7 @@ export const dictionaries = {
       followUs: "Follow Us",
       bookSection: {
         title: "Book Your Appointment",
+      cancellationNotice: { before: "Note: Any cancellation must be made by phone on ", after: " to be valid." },
         text: "Experience exclusive luxury haircare. By appointment only.",
         cta: "Book Now",
       },

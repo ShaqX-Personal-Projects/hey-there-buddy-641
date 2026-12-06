@@ -1,103 +1,13 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
 import { MapPin, Mail, Phone, Clock } from "lucide-react";
 import { contactPageData } from "@/data/contact";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSEO } from "@/hooks/useSEO";
 
-// Localized validation messages
-const getContactSchema = (language: "da" | "en") => {
-  const messages = {
-    da: {
-      nameRequired: "Navn er påkrævet",
-      emailInvalid: "Ugyldig e-mailadresse",
-      messageRequired: "Besked er påkrævet",
-    },
-    en: {
-      nameRequired: "Name is required",
-      emailInvalid: "Invalid email address",
-      messageRequired: "Message is required",
-    },
-  };
-
-  const m = messages[language];
-
-  return z.object({
-    name: z.string().min(1, m.nameRequired).max(100),
-    email: z.string().email(m.emailInvalid).max(255),
-    message: z.string().min(1, m.messageRequired).max(1000),
-  });
-};
-
-type ContactFormValues = z.infer<ReturnType<typeof getContactSchema>>;
-
 const Contact = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-  const { dict, language } = useLanguage();
+  const { dict } = useLanguage();
   useSEO("contact");
-
-  const contactSchema = getContactSchema(language);
-
-  const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      message: "",
-    },
-  });
-
-  const onSubmit = async (data: ContactFormValues) => {
-    setIsSubmitting(true);
-    
-    try {
-      const formData = new URLSearchParams();
-      formData.append("form-name", "kontakt");
-      formData.append("navn", data.name);
-      formData.append("email", data.email);
-      formData.append("besked", data.message);
-
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: formData.toString(),
-      });
-
-      if (response.ok) {
-        toast({
-          title: dict.contact.form.success,
-          description: dict.contact.form.successDescription,
-        });
-        form.reset();
-      } else {
-        toast({
-          title: language === "da" ? "Fejl" : "Error",
-          description: language === "da" 
-            ? "Der opstod en fejl. Prøv venligst igen." 
-            : "An error occurred. Please try again.",
-          variant: "destructive",
-        });
-      }
-    } catch (error) {
-      toast({
-        title: language === "da" ? "Fejl" : "Error",
-        description: language === "da" 
-          ? "Der opstod en fejl. Prøv venligst igen." 
-          : "An error occurred. Please try again.",
-        variant: "destructive",
-      });
-    }
-    
-    setIsSubmitting(false);
-  };
+  const phoneHref = contactPageData.phone.replace(/\s/g, "");
 
   return (
     <div>
@@ -124,80 +34,23 @@ const Contact = () => {
       <div className="py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <div>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" method="POST" data-netlify="true" name="kontakt">
-                  <input type="hidden" name="form-name" value="kontakt" />
-                  <p hidden>
-                    <label>
-                      Don't fill this out: <input name="bot-field" />
-                    </label>
+            {/* Cancellation Info */}
+            <div className="border border-gold/20 rounded-2xl p-8 sm:p-10 h-fit">
+              <div className="flex items-start gap-4">
+                <Phone className="text-gold mt-1 flex-shrink-0" size={24} />
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-2xl sm:text-3xl font-playfair font-semibold mb-4">{dict.contact.cancellation.title}</h2>
+                  <div className="w-12 h-px bg-gold mb-6" />
+                  <p className="text-muted-foreground font-inter text-base sm:text-lg leading-relaxed mb-8">
+                    {dict.contact.cancellation.before}
+                    <a href={`tel:${phoneHref}`} className="text-gold font-medium hover:underline whitespace-nowrap">{contactPageData.phone}</a>
+                    {dict.contact.cancellation.after}
                   </p>
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="font-inter">{dict.contact.form.name}</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder={dict.contact.form.name}
-                            className="border-gold/20 focus:border-gold font-inter"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="font-inter">{dict.contact.form.email}</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="email"
-                            placeholder={dict.contact.form.email}
-                            className="border-gold/20 focus:border-gold font-inter"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="font-inter">{dict.contact.form.message}</FormLabel>
-                        <FormControl>
-                          <Textarea
-                            placeholder={dict.contact.form.messagePlaceholder}
-                            className="border-gold/20 focus:border-gold font-inter min-h-[150px]"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-gold text-gold-foreground hover:bg-gold/90 font-inter font-medium min-h-[44px] text-sm sm:text-base"
-                  >
-                    {isSubmitting ? dict.contact.form.sending : dict.contact.form.submit}
+                  <Button asChild className="bg-gold text-gold-foreground hover:bg-gold/90 font-inter font-medium min-h-[44px]">
+                    <a href={`tel:${phoneHref}`}>{dict.contact.cancellation.call}</a>
                   </Button>
-                </form>
-              </Form>
+                </div>
+              </div>
             </div>
 
             {/* Contact Info */}
@@ -238,7 +91,7 @@ const Contact = () => {
                 <div className="flex items-start gap-4">
                   <Mail className="text-gold mt-1 flex-shrink-0" size={24} />
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-lg sm:text-xl font-playfair font-semibold mb-2">{dict.contact.form.email}</h3>
+                    <h3 className="text-lg sm:text-xl font-playfair font-semibold mb-2">{dict.contact.email}</h3>
                     <a
                       href={`mailto:${contactPageData.email}`}
                       className="text-muted-foreground hover:text-gold font-inter transition-colors break-all text-sm sm:text-base"
