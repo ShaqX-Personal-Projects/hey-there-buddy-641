@@ -20,7 +20,7 @@ Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De e
 
 ### Kritisk
 1. **Påstand om databehandleraftaler** – PrivacyPolicy.tsx. Siden siger, at der er indgået aftaler med alle databehandlere. Det er ikke dokumenteret (GDPR art. 28). Løsning: fjern påstanden, indtil ejeren bekræfter. *Kræver ejer.*
-2. **Modstridende afbudsvilkår** – TermsConditions.tsx (24 t, 100 %, Planway/telefon/e-mail) mod booking-teksterne i dictionaries.ts (48 t, 50 %, udeblivelse 100 %) og Kontakt/Booking (kun telefon). Det er vildledende efter markedsføringsloven og forbrugeraftaleloven. Løsning: én fælles regel overalt, med telefon 26 23 22 49 som afbudskanal. *Kræver ejer: frist og gebyrer.*
+2. **Modstridende afbudsvilkår** – TermsConditions.tsx (24 t, 100 %, Planway/telefon/e-mail) mod booking-teksterne i dictionaries.ts (48 t, 50 %, udeblivelse 100 %) og Kontakt/Booking (kun telefon). Det er vildledende efter markedsføringsloven og forbrugeraftaleloven. Besluttet regel: afbud skal ske telefonisk på 26 23 22 49 senest 12 timer før aftalen. Ellers forbeholder salonen sig retten til at opkræve fuld pris (gælder også udeblivelse). Den skal stå ens i handelsbetingelserne, i booking-politikkortene (da/en) og i noterne på kontakt- og bookingsiden.
 3. **Google-script uden reel funktion** – CookieConsentContext.tsx. Løsning: fjern GA helt (anbefalet), eller indsæt et rigtigt ID med samtykkestyring. *Kræver ejer.*
 
 ### Høj
@@ -49,7 +49,7 @@ Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De e
 22. **Rester**: `prevent-fouc.ts` bruger 'system'-tema, som ikke længere findes. Det ryddes op.
 
 ## Rækkefølge
-1. Indhent svar fra ejer (afbud, GA, hosting, ShaqX, opbevaring).
+1. Indhent svar fra ejer (GA, hosting, ShaqX, opbevaring).
 2. Ret samtykke-/teknik: GA, banner-kategorier, fonts lokalt.
 3. Omskriv privatlivspolitik, cookiepolitik og handelsbetingelser.
 4. Ensret booking-politikkort, kontakt/booking-noter og footer.
