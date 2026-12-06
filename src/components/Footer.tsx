@@ -30,7 +30,7 @@ const Footer = () => {
           <p className="text-primary-foreground/80 font-inter text-sm">
             Boulevarden 22, 9000 Aalborg
             <span className="mx-3 text-gold/50">•</span>
-            26 23 22 49
+            40 76 43 13
           </p>
         </div>
 

@@ -7,7 +7,7 @@ export const contactPageData: ContactPageData = {
     city: "9000 Aalborg",
     country: "Denmark",
   },
-  phone: "26 23 22 49",
+  phone: "40 76 43 13",
   email: "Hairbygranit@hotmail.com",
   byAppointmentOnly: true,
   mapEmbed: {

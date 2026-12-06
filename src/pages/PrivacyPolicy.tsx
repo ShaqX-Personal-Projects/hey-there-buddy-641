@@ -98,7 +98,7 @@ const PrivacyPolicy = () => {
       </LegalSection>
 
       <LegalSection title={da ? "Kontakt og klage" : "Contact and complaints"}>
-        <p>{da ? "Vil du udøve dine rettigheder, så kontakt os på " : "To exercise your rights, contact us at "}<a href="mailto:Hairbygranit@hotmail.com" className="text-gold hover:underline">Hairbygranit@hotmail.com</a>{da ? " eller 26 23 22 49." : " or 26 23 22 49."}</p>
+        <p>{da ? "Vil du udøve dine rettigheder, så kontakt os på " : "To exercise your rights, contact us at "}<a href="mailto:Hairbygranit@hotmail.com" className="text-gold hover:underline">Hairbygranit@hotmail.com</a>{da ? " eller 40 76 43 13." : " or 40 76 43 13."}</p>
         <p>{da ? "Du kan klage til Datatilsynet, Carl Jacobsens Vej 35, 2500 Valby, tlf. 33 19 32 00, " : "You can complain to the Danish Data Protection Agency (Datatilsynet), Carl Jacobsens Vej 35, 2500 Valby, Denmark, tel. +45 33 19 32 00, "}{ext("https://www.datatilsynet.dk", "datatilsynet.dk")}.</p>
         <p>{da ? "Se også vores " : "See also our "}<Link to="/cookiepolitik" className="text-gold hover:underline">{da ? "cookiepolitik" : "cookie policy"}</Link>.</p>
       </LegalSection>

@@ -74,7 +74,7 @@ const CookiePolicy = () => {
       </LegalSection>
 
       <LegalSection title={da ? "Spørgsmål" : "Questions"}>
-        <p>{da ? "Kontakt os på " : "Contact us at "}<a href="mailto:Hairbygranit@hotmail.com" className="text-gold hover:underline">Hairbygranit@hotmail.com</a>{da ? " eller 26 23 22 49." : " or 26 23 22 49."}</p>
+        <p>{da ? "Kontakt os på " : "Contact us at "}<a href="mailto:Hairbygranit@hotmail.com" className="text-gold hover:underline">Hairbygranit@hotmail.com</a>{da ? " eller 40 76 43 13." : " or 40 76 43 13."}</p>
       </LegalSection>
     </LegalPage>
   );

@@ -3,7 +3,7 @@ import { useSEO } from "@/hooks/useSEO";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { LegalPage, LegalSection, BusinessAddress, ext } from "@/components/legal/LegalLayout";
 
-const phone = <a href="tel:26232249" className="text-gold hover:underline whitespace-nowrap">26 23 22 49</a>;
+const phone = <a href="tel:40764313" className="text-gold hover:underline whitespace-nowrap">40 76 43 13</a>;
 
 const TermsConditions = () => {
   useSEO("termsConditions");

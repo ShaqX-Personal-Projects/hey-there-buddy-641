@@ -28,7 +28,7 @@ export const BusinessAddress = () => (
       E-mail: <a href="mailto:Hairbygranit@hotmail.com" className="text-gold hover:underline">Hairbygranit@hotmail.com</a>
     </p>
     <p>
-      Tlf: <a href="tel:26232249" className="text-gold hover:underline">26 23 22 49</a>
+      Tlf: <a href="tel:40764313" className="text-gold hover:underline">40 76 43 13</a>
     </p>
     <p>CVR: 43421212</p>
   </address>

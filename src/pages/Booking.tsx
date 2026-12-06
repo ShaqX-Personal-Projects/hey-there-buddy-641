@@ -66,7 +66,7 @@ const Booking = () => {
             <Info className="text-gold flex-shrink-0 mt-0.5 sm:mt-0" size={18} />
             <p className="font-inter text-sm text-foreground">
               {dict.booking.cancellationNotice.before}
-              <a href="tel:26232249" className="text-gold font-medium hover:underline whitespace-nowrap">26 23 22 49</a>
+              <a href="tel:40764313" className="text-gold font-medium hover:underline whitespace-nowrap">40 76 43 13</a>
               {dict.booking.cancellationNotice.after}{" "}
               <Link to="/handelsbetingelser" className="text-gold hover:underline">
                 {da ? "Se handelsbetingelser" : "See terms and conditions"}

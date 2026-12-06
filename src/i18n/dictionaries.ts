@@ -206,7 +206,7 @@ export const dictionaries = {
           title: "Aflysningspolitik",
           description: "Vi beder venligst om din hensynsfuldhed",
           points: [
-            "Afbud telefonisk — Afbud og ændringer skal ske telefonisk på 26 23 22 49.",
+            "Afbud telefonisk — Afbud og ændringer skal ske telefonisk på 40 76 43 13.",
             "Senest 12 timer før — Afbud skal ske senest 12 timer før den aftalte behandling.",
             "For sent afbud og udeblivelse — Vi forbeholder os retten til at opkræve 100 % af den bookede behandlings pris. Dette gælder med forbehold for dine ufravigelige rettigheder som forbruger.",
           ],
@@ -595,7 +595,7 @@ export const dictionaries = {
           title: "Cancellation Policy",
           description: "We kindly ask for your consideration",
           points: [
-            "Cancel by phone — Cancellations and changes must be made by phone on 26 23 22 49.",
+            "Cancel by phone — Cancellations and changes must be made by phone on 40 76 43 13.",
             "At least 12 hours before — Cancellations must be made no later than 12 hours before the appointment.",
             "Late cancellations and no-shows — We reserve the right to charge 100% of the booked treatment's price. This is subject to your mandatory rights as a consumer.",
           ],
