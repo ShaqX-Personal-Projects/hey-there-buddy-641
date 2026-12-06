@@ -1,0 +1,64 @@
+# Plan: Juridisk gennemgang og opdatering af Hair by Gashi
+
+Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De endelige tekster bør godkendes af ejeren og gerne en rådgiver. Forhold markeret "Kræver ejer" skal bekræftes, før de skrives ind.
+
+## Hvad hjemmesiden faktisk gør
+
+| Område | Faktisk funktion |
+|---|---|
+| Kontaktformular | Fjernet. Ingen indsamling via hjemmesiden. |
+| Nyhedsbrev/markedsføring | Findes ikke nogen steder i koden. |
+| Google Analytics | Ikke reelt aktivt. Måle-ID er pladsholderen `G-XXXXXXXXXX`, men scriptet hentes fra Google efter "Accepter alle". |
+| Marketingcookies | Ingen marketingscripts. Kategorien findes kun i banneret. |
+| "Funktionelle" cookies | Kategorien styrer intet. |
+| Lokal lagring (localStorage) | `theme`, `language`, `cookie-consent` (valg + tidspunkt), `prices-open-section` (åben prissektion). sessionStorage bruges ikke længere. |
+| Google Fonts | Hentes fra Googles servere ved hvert besøg, uden samtykke (besøgendes IP sendes til Google). |
+| Planway | Iframe på /booking indlæses uden samtykke og viser sit eget cookiebanner. Planway indsamler bookingdata. |
+| Hosting | Netlify (\_headers/\_redirects) og Lovable-hosting. Lovables besøgsstatistik er slået til (inkl. klik). Den bruger ingen cookies og identificerer ingen. Hosting sætter én nødvendig cookie. |
+
+## Fund
+
+### Kritisk
+1. **Påstand om databehandleraftaler** – PrivacyPolicy.tsx. Siden siger, at der er indgået aftaler med alle databehandlere. Det er ikke dokumenteret (GDPR art. 28). Løsning: fjern påstanden, indtil ejeren bekræfter. *Kræver ejer.*
+2. **Modstridende afbudsvilkår** – TermsConditions.tsx (24 t, 100 %, Planway/telefon/e-mail) mod booking-teksterne i dictionaries.ts (48 t, 50 %, udeblivelse 100 %) og Kontakt/Booking (kun telefon). Det er vildledende efter markedsføringsloven og forbrugeraftaleloven. Løsning: én fælles regel overalt, med telefon 26 23 22 49 som afbudskanal. *Kræver ejer: frist og gebyrer.*
+3. **Google-script uden reel funktion** – CookieConsentContext.tsx. Løsning: fjern GA helt (anbefalet), eller indsæt et rigtigt ID med samtykkestyring. *Kræver ejer.*
+
+### Høj
+4. **Google Fonts sender IP-adresse uden samtykke** – index.html. Løsning: læg skrifttyperne på egen server, så designet er uændret. Det er en anbefaling, jf. Datatilsynets praksis om tredjepartsindhold.
+5. **Banneret har kategorier uden indhold** (funktionel, marketing) – CookieSettings.tsx, CookieConsent.tsx. Løsning: behold kun "Nødvendige" og evt. "Statistik". Fjerner GA, kan banneret erstattes af en kort oplysning. Afvis og accepter forbliver lige synlige.
+6. **Tilbagetrækning stopper ikke sporing** – et indlæst GA-script fjernes ikke ved "Afvis". Løsning: genindlæs siden og slet `_ga`-cookies ved tilbagetrækning, hvis GA beholdes.
+7. **Privatlivspolitikken beskriver ikke-eksisterende behandling**: kontaktformular, nyhedsbreve/markedsføring og "anonymiseret" GA. Løsning: fjern det. Tilføj, at tidligere modtagne formularhenvendelser slettes efter en fast frist. *Kræver ejer: frist.*
+8. **"Bookinghistorik 5 år (lovkrav)" er forkert.** Bogføringsloven gælder kun regnskabsbilag. Løsning: f.eks. "så længe kundeforholdet er aktivt, dog højst X år". *Kræver ejer.*
+9. **Rettigheder mangler "Begrænsning af behandling"** (art. 18), og klage til Datatilsynet mangler kontaktoplysninger. Løsning: tilføj begge.
+10. **Planway-oplysninger er upræcise.** Planway er databehandler for bookingdata (navn, telefon, e-mail, behandling, tid, noter). Løsning: beskriv dataene konkret og henvis til Planways egen politik for cookies i iframen.
+
+### Mellem
+11. **Databehandlerlisten** skal afspejle virkeligheden. ShaqX er kun databehandler, hvis ShaqX har adgang til persondata. Google fjernes, hvis GA fjernes. Hosting tilføjes korrekt (Netlify/Lovable). Overførsel til tredjelande (USA) under EU-US Data Privacy Framework nævnes, hvor det er relevant. *Kræver ejer: hvilken hosting bruges, og hvilken adgang har ShaqX.*
+12. **Retsgrundlag** skal passe til formålene: aftale (booking), retlig forpligtelse (bogføring) og samtykke (kun hvis der er statistik). "Legitim interesse" fjernes eller begrundes.
+13. **Cookiepolitikken er generisk.** Løsning: lav en konkret tabel med navn, udbyder, formål, kategori og varighed, kun for de faktiske elementer ovenfor, samt hostingcookien og Lovables cookiefri besøgsstatistik (sidevisninger, henvisning, land, browser, enhed, tid, hastighed, fejl og klik; detaljer gemmes 90 dage, dagsoversigter 1 år). Sprog og tema klassificeres som nødvendige/præference uden samtykke (brugeranmodet funktion, cookiebekendtgørelsen § 4, stk. 2).
+14. **Reklamation inden for 48 timer** må ikke begrænse den lovbestemte reklamationsret. Efter købeloven gælder 2 år, og kunden skal reklamere inden rimelig tid. Løsning: behold 48 timer som en opfordring og tilføj et forbehold om de ufravigelige rettigheder.
+15. **Ansvarsfraskrivelser** omformuleres, så de ikke udelukker ansvar for egen fejl.
+16. **Klagemulighed mangler**: Nævnenes Hus, Forbrugerklagenævnet og EU's klageportal. Løsning: tilføj.
+17. **Fortrydelsesret** (forbrugeraftaleloven § 18, stk. 2, nr. 12): Fortrydelsesret gælder ikke for tjenester med en bestemt dato, f.eks. en frisørtid. § 20 a om en digital fortrydelsesfunktion er formentlig ikke relevant. Ikkrafttrædelsen 19. juni 2026 kan jeg ikke bekræfte og vil tjekke den på Retsinformation, før teksten skrives. Løsning: én sætning, der skiller telefonisk afbud fra lovbestemt fortrydelsesret. Ingen ny funktion.
+18. **Afbudsvilkår vises ikke i Planway-flowet.** Løsning: kort note og link til betingelserne lige over iframen (udvider den eksisterende note).
+
+### Lav
+19. **Ensretning** af virksomhedsoplysninger (navn, CVR 43421212, adresse, telefon, e-mail) på alle juridiske sider, footer og JSON-LD.
+20. **Ny revisionsdato** "December 2026" på alle tre sider.
+21. **Engelske versioner af de juridiske sider mangler.** De er hardcodet på dansk. Løsning: valgfrit, se nedenfor.
+22. **Rester**: `prevent-fouc.ts` bruger 'system'-tema, som ikke længere findes. Det ryddes op.
+
+## Rækkefølge
+1. Indhent svar fra ejer (afbud, GA, hosting, ShaqX, opbevaring).
+2. Ret samtykke-/teknik: GA, banner-kategorier, fonts lokalt.
+3. Omskriv privatlivspolitik, cookiepolitik og handelsbetingelser.
+4. Ensret booking-politikkort, kontakt/booking-noter og footer.
+5. Tjek mobil/desktop, uændret design, SEO og booking.
+
+## Tekniske detaljer
+- Filer: PrivacyPolicy.tsx, CookiePolicy.tsx, TermsConditions.tsx, CookieConsentContext.tsx, CookieSettings.tsx, CookieConsent.tsx, dictionaries.ts (booking.policies), index.html (fonts), Booking.tsx, lib/prevent-fouc.ts.
+- Fonts via `@fontsource/playfair-display` + `@fontsource/inter`, Google-links fjernes.
+- Hukommelse "Data Processors" opdateres til den faktiske liste.
+
+## Valgfrie idéer
+- Engelske versioner af de tre juridiske sider.
