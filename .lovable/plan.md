@@ -1,40 +1,28 @@
-Plan: Integrer Planway booking-widget som iframe på `/booking`
+# Plan: Afbudsinformation på Kontakt- og Bookingsiden
 
-### Baggrund
-Brugeren ønsker at indlejre Planway booking-systemet direkte på hjemmesiden i stedet for kun at linke til det via en knap. Den nuværende `Booking.tsx` viser en CTA-knap til `https://hair-by-gashi.planway.com/`.
+## 1. Kontaktsiden
+- Fjern hele kontaktformularen (navn, e-mail, besked, send-knap) i venstre kolonne.
+- Erstat den med en informationsboks i samme stil som de øvrige kort (tynd guld-kant, afrundede hjørner, Playfair-overskrift, Inter-brødtekst, guld telefonikon):
+  - Overskrift: **Afbud og afbestilling**
+  - Tekst: "Afbud skal ske telefonisk på **26 23 22 49** for at være gældende."
+  - Telefonnummeret bliver et klikbart link (ring direkte fra mobil), plus en guld "Ring nu"-knap.
+- Højre kolonne (adresse, telefon, e-mail, åbningstider) og toppen af siden forbliver uændret.
+- Engelsk version tilføjes også ("Cancellations", "Cancellations must be made by phone on 26 23 22 49 to be valid").
+- Layout: to kolonner på computer, stablet på mobil/tablet — som i dag.
 
-### Mål
-- Indlejre Planway direkte på booking-siden i en responsiv iframe.
-- Bevare luksus-looket og sikre en jævn visuel integration.
-- Gøre det brugervenligt på både desktop og mobil.
-- Respektere den eksisterende cookie-samtykkestruktur.
+## 2. Bookingsiden
+- Tilføj en diskret men tydelig bemærkning lige over booking-vinduet: guld-kantet linje med lille info-ikon:
+  "Bemærk: Eventuel afbestilling skal ske telefonisk på 26 23 22 49 for at være gældende." (klikbart nummer).
+- Selve booking-vinduet, knapper og politik-kort ændres ikke.
 
-### Ændringer
+## 3. Oprydning
+- Fjern kode, der kun bruges af formularen: formular-validering, afsendelse og bekræftelsesbeskeder på Kontaktsiden, formularteksterne i ordbogen, samt den skjulte formular-registrering til Netlify i index.html.
+- Opdater projektets hukommelse, så kontaktformularen ikke længere er et krav.
+- Ingen andre sider ændres (privatlivspolitikkens tekst om kontaktformular røres ikke, medmindre du ønsker det).
 
-1. **Opdater `src/pages/Booking.tsx`**
-   - Erstat eller suppler CTA-knappen med en iframe der peger på `https://hair-by-gashi.planway.com`.
-   - iframe-egenskaber: `width="100%"`, `height="1100"`, `frameBorder="0"`, `loading="lazy"`, `title="Book tid hos Hair by Gashi"`.
-   - Indpak iframe i en stilfuld container med guld-accent border og passende padding, der matcher sidens øvrige kort.
-   - Tilføj en loading state (f.eks. spinner eller tekst) indtil iframe indlæses.
-   - Sørg for responsiv højde: desktop 1100px, mobil 700–900px via Tailwind breakpoints.
-
-2. **Opdater tekstindholdet i intro-sektionen**
-   - Juster introteksten, så brugeren ved at booking-formularen kan udfyldes direkte nedenfor.
-   - Bevar linket til privatlivspolitikken i nærheden af formularen.
-
-3. **Cookie-samtykkeovervejelse**
-   - Planway er en nødvendig tredjepartsintegration for booking-funktionaliteten.
-   - Iframe indlæses som standard uden ekstra samtykke, da booking er en kernefunktion — men det noteres i dokumentation/kommentar, så fremtidige cookie-revisioner er bevidste om det.
-
-4. **Responsivitet & performance**
-   - Containeren får `max-w-5xl` for at undgå at iframe bliver for bred på store skærme.
-   - Højde tilpasses med Tailwind: `h-[700px] md:h-[1000px] lg:h-[1100px]`.
-   - Tilføj `loading="lazy"` så iframe først indlæses når den nærmer sig viewport.
-
-### Tekniske detaljer
-- Ingen nye dependencies.
-- Ingen backend-ændringer.
-- Planway iframe kører sandboxet fra ekstern domæne, så vi kan ikke style indholdet inde i iframe, men containeren og overgangen tilpasses.
-
-### Resultat
-Booking-siden får en integreret, responsiv Planway-widget, så brugerne kan booke tid uden at forlade hjemmesiden.
+## Tekniske detaljer
+- `src/pages/Contact.tsx`: fjern react-hook-form/zod/toast/Form-imports og onSubmit; tilføj info-kort med `tel:26232249`.
+- `src/pages/Booking.tsx`: notice-blok over iframe-containeren.
+- `src/i18n/dictionaries.ts`: fjern `contact.form.*` (behold `contact.form.email` label ved at flytte den til `contact.email`), tilføj `contact.cancellation.*` og `booking.cancellationNotice` (da/en).
+- `index.html`: fjern skjult `<form name="kontakt">`.
+- Verificér med screenshots på mobil og desktop.
