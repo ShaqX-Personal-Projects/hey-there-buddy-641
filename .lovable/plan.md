@@ -27,8 +27,8 @@ Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De e
 4. **Google Fonts sender IP-adresse uden samtykke** – index.html. Løsning: læg skrifttyperne på egen server, så designet er uændret. Det er en anbefaling, jf. Datatilsynets praksis om tredjepartsindhold.
 5. **Banneret har kategorier uden indhold** (funktionel, marketing) – CookieSettings.tsx, CookieConsent.tsx. Da GA fjernes, er der ingen valgfrie cookies tilbage. Banneret og indstillingerne erstattes af en diskret, lukbar oplysning om nødvendig lagring med link til cookiepolitikken, i samme design. Footer-linket "Cookieindstillinger" bliver til et link til cookiepolitikken.
 6. **Tilbagetrækning stopper ikke sporing.** Det løses ved, at GA fjernes. Gamle `cookie-consent`-værdier i browseren ryddes én gang.
-7. **Privatlivspolitikken beskriver ikke-eksisterende behandling**: kontaktformular, nyhedsbreve/markedsføring og "anonymiseret" GA. Løsning: fjern det. Tilføj, at tidligere modtagne formularhenvendelser slettes efter en fast frist. *Kræver ejer: frist.*
-8. **"Bookinghistorik 5 år (lovkrav)" er forkert.** Bogføringsloven gælder kun regnskabsbilag. Løsning: f.eks. "så længe kundeforholdet er aktivt, dog højst X år". *Kræver ejer.*
+7. **Privatlivspolitikken beskriver ikke-eksisterende behandling**: kontaktformular, nyhedsbreve/markedsføring og "anonymiseret" GA. Løsning: fjern det. Tilføj, at tidligere modtagne henvendelser fra den gamle formular kun gemmes, så længe de er nødvendige for at besvare dem, og derefter slettes.
+8. **"Bookinghistorik 5 år (lovkrav)" er forkert.** Bogføringsloven gælder kun regnskabsbilag. Løsning: fjern "lovkrav". Skriv, at bookingoplysninger opbevares i Planway, så længe kundeforholdet er aktivt eller det er nødvendigt for at håndtere bookingen, og slettes derefter efter Planways sletterutiner. Regnskabsbilag opbevares i 5 år (bogføringsloven). Ejeren anbefales at tjekke Planways faktiske sletteindstillinger.
 9. **Rettigheder mangler "Begrænsning af behandling"** (art. 18), og klage til Datatilsynet mangler kontaktoplysninger. Løsning: tilføj begge.
 10. **Planway-oplysninger er upræcise.** Planway er databehandler for bookingdata (navn, telefon, e-mail, behandling, tid, noter). Løsning: beskriv dataene konkret og henvis til Planways egen politik for cookies i iframen.
 
@@ -49,7 +49,6 @@ Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De e
 22. **Rester**: `prevent-fouc.ts` bruger 'system'-tema, som ikke længere findes. Det ryddes op.
 
 ## Rækkefølge
-1. Indhent svar fra ejer (hosting, ShaqX, opbevaring).
 2. Ret samtykke-/teknik: GA, banner-kategorier, fonts lokalt.
 3. Omskriv privatlivspolitik, cookiepolitik og handelsbetingelser.
 4. Ensret booking-politikkort, kontakt/booking-noter og footer.
