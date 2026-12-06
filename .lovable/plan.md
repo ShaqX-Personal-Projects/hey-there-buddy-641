@@ -49,10 +49,10 @@ Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De e
 22. **Rester**: `prevent-fouc.ts` bruger 'system'-tema, som ikke længere findes. Det ryddes op.
 
 ## Rækkefølge
-2. Ret samtykke-/teknik: GA, banner-kategorier, fonts lokalt.
-3. Omskriv privatlivspolitik, cookiepolitik og handelsbetingelser.
-4. Ensret booking-politikkort, kontakt/booking-noter og footer.
-5. Tjek mobil/desktop, uændret design, SEO og booking.
+1. Ret samtykke-/teknik: GA, banner-kategorier, fonts lokalt.
+2. Omskriv privatlivspolitik, cookiepolitik og handelsbetingelser.
+3. Ensret booking-politikkort, kontakt/booking-noter og footer.
+4. Tjek mobil/desktop, uændret design, SEO og booking.
 
 ## Tekniske detaljer
 - Filer: PrivacyPolicy.tsx, CookiePolicy.tsx, TermsConditions.tsx, CookieConsentContext.tsx, CookieSettings.tsx, CookieConsent.tsx, dictionaries.ts (booking.policies), index.html (fonts), Booking.tsx, lib/prevent-fouc.ts.
