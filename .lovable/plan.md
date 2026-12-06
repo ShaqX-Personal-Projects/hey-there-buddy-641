@@ -21,20 +21,20 @@ Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De e
 ### Kritisk
 1. **Påstand om databehandleraftaler** – PrivacyPolicy.tsx. Siden siger, at der er indgået aftaler med alle databehandlere. Det er ikke dokumenteret (GDPR art. 28). Løsning: fjern påstanden, indtil ejeren bekræfter. *Kræver ejer.*
 2. **Modstridende afbudsvilkår** – TermsConditions.tsx (24 t, 100 %, Planway/telefon/e-mail) mod booking-teksterne i dictionaries.ts (48 t, 50 %, udeblivelse 100 %) og Kontakt/Booking (kun telefon). Det er vildledende efter markedsføringsloven og forbrugeraftaleloven. Besluttet regel: afbud skal ske telefonisk på 26 23 22 49 senest 12 timer før aftalen. Ellers forbeholder salonen sig retten til at opkræve fuld pris (gælder også udeblivelse). Den skal stå ens i handelsbetingelserne, i booking-politikkortene (da/en) og i noterne på kontakt- og bookingsiden.
-3. **Google-script uden reel funktion** – CookieConsentContext.tsx. Løsning: fjern GA helt (anbefalet), eller indsæt et rigtigt ID med samtykkestyring. *Kræver ejer.*
+3. **Google-script uden reel funktion** – CookieConsentContext.tsx. Besluttet: GA fjernes helt (script, samtykkekategori og omtale i politikkerne).
 
 ### Høj
 4. **Google Fonts sender IP-adresse uden samtykke** – index.html. Løsning: læg skrifttyperne på egen server, så designet er uændret. Det er en anbefaling, jf. Datatilsynets praksis om tredjepartsindhold.
-5. **Banneret har kategorier uden indhold** (funktionel, marketing) – CookieSettings.tsx, CookieConsent.tsx. Løsning: behold kun "Nødvendige" og evt. "Statistik". Fjerner GA, kan banneret erstattes af en kort oplysning. Afvis og accepter forbliver lige synlige.
-6. **Tilbagetrækning stopper ikke sporing** – et indlæst GA-script fjernes ikke ved "Afvis". Løsning: genindlæs siden og slet `_ga`-cookies ved tilbagetrækning, hvis GA beholdes.
+5. **Banneret har kategorier uden indhold** (funktionel, marketing) – CookieSettings.tsx, CookieConsent.tsx. Da GA fjernes, er der ingen valgfrie cookies tilbage. Banneret og indstillingerne erstattes af en diskret, lukbar oplysning om nødvendig lagring med link til cookiepolitikken, i samme design. Footer-linket "Cookieindstillinger" bliver til et link til cookiepolitikken.
+6. **Tilbagetrækning stopper ikke sporing.** Det løses ved, at GA fjernes. Gamle `cookie-consent`-værdier i browseren ryddes én gang.
 7. **Privatlivspolitikken beskriver ikke-eksisterende behandling**: kontaktformular, nyhedsbreve/markedsføring og "anonymiseret" GA. Løsning: fjern det. Tilføj, at tidligere modtagne formularhenvendelser slettes efter en fast frist. *Kræver ejer: frist.*
 8. **"Bookinghistorik 5 år (lovkrav)" er forkert.** Bogføringsloven gælder kun regnskabsbilag. Løsning: f.eks. "så længe kundeforholdet er aktivt, dog højst X år". *Kræver ejer.*
 9. **Rettigheder mangler "Begrænsning af behandling"** (art. 18), og klage til Datatilsynet mangler kontaktoplysninger. Løsning: tilføj begge.
 10. **Planway-oplysninger er upræcise.** Planway er databehandler for bookingdata (navn, telefon, e-mail, behandling, tid, noter). Løsning: beskriv dataene konkret og henvis til Planways egen politik for cookies i iframen.
 
 ### Mellem
-11. **Databehandlerlisten** skal afspejle virkeligheden. ShaqX er kun databehandler, hvis ShaqX har adgang til persondata. Google fjernes, hvis GA fjernes. Hosting tilføjes korrekt (Netlify/Lovable). Overførsel til tredjelande (USA) under EU-US Data Privacy Framework nævnes, hvor det er relevant. *Kræver ejer: hvilken hosting bruges, og hvilken adgang har ShaqX.*
-12. **Retsgrundlag** skal passe til formålene: aftale (booking), retlig forpligtelse (bogføring) og samtykke (kun hvis der er statistik). "Legitim interesse" fjernes eller begrundes.
+11. **Databehandlerlisten** skal afspejle virkeligheden. ShaqX er kun databehandler, hvis ShaqX har adgang til persondata. Google fjernes fra listen. Hosting tilføjes korrekt (Netlify/Lovable). Overførsel til tredjelande (USA) under EU-US Data Privacy Framework nævnes, hvor det er relevant. *Kræver ejer: hvilken hosting bruges, og hvilken adgang har ShaqX.*
+12. **Retsgrundlag** skal passe til formålene: aftale (booking), retlig forpligtelse (bogføring); samtykke bruges ikke længere. "Legitim interesse" fjernes eller begrundes.
 13. **Cookiepolitikken er generisk.** Løsning: lav en konkret tabel med navn, udbyder, formål, kategori og varighed, kun for de faktiske elementer ovenfor, samt hostingcookien og Lovables cookiefri besøgsstatistik (sidevisninger, henvisning, land, browser, enhed, tid, hastighed, fejl og klik; detaljer gemmes 90 dage, dagsoversigter 1 år). Sprog og tema klassificeres som nødvendige/præference uden samtykke (brugeranmodet funktion, cookiebekendtgørelsen § 4, stk. 2).
 14. **Reklamation inden for 48 timer** må ikke begrænse den lovbestemte reklamationsret. Efter købeloven gælder 2 år, og kunden skal reklamere inden rimelig tid. Løsning: behold 48 timer som en opfordring og tilføj et forbehold om de ufravigelige rettigheder.
 15. **Ansvarsfraskrivelser** omformuleres, så de ikke udelukker ansvar for egen fejl.
@@ -49,7 +49,7 @@ Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De e
 22. **Rester**: `prevent-fouc.ts` bruger 'system'-tema, som ikke længere findes. Det ryddes op.
 
 ## Rækkefølge
-1. Indhent svar fra ejer (GA, hosting, ShaqX, opbevaring).
+1. Indhent svar fra ejer (hosting, ShaqX, opbevaring).
 2. Ret samtykke-/teknik: GA, banner-kategorier, fonts lokalt.
 3. Omskriv privatlivspolitik, cookiepolitik og handelsbetingelser.
 4. Ensret booking-politikkort, kontakt/booking-noter og footer.
