@@ -14,7 +14,7 @@ Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De e
 | Lokal lagring (localStorage) | `theme`, `language`, `cookie-consent` (valg + tidspunkt), `prices-open-section` (åben prissektion). sessionStorage bruges ikke længere. |
 | Google Fonts | Hentes fra Googles servere ved hvert besøg, uden samtykke (besøgendes IP sendes til Google). |
 | Planway | Iframe på /booking indlæses uden samtykke og viser sit eget cookiebanner. Planway indsamler bookingdata. |
-| Hosting | Det offentlige site hostes på Netlify via ShaqX. Lovable bruges kun til preview og udvikling. Lovables preview-hosting: Lovables besøgsstatistik er slået til (inkl. klik). Den bruger ingen cookies og identificerer ingen. Hosting sætter én nødvendig cookie. |
+| Hosting | Det offentlige site hostes på Netlify via ShaqX. Lovable bruges kun til udvikling og preview, så Lovables statistik og hostingcookie gælder ikke for hairbygashi.dk. |
 
 ## Fund
 
@@ -35,7 +35,7 @@ Planen bygger på en gennemgang af koden. Det er ikke juridisk rådgivning. De e
 ### Mellem
 11. **Databehandlerlisten** skal afspejle virkeligheden. ShaqX er kun databehandler, hvis ShaqX har adgang til persondata. Google fjernes fra listen. Besluttet liste: Planway (booking), ShaqX (udvikling og hostingadministration) og Netlify (hosting, amerikansk selskab med overførsel under EU-US Data Privacy Framework).
 12. **Retsgrundlag** skal passe til formålene: aftale (booking), retlig forpligtelse (bogføring); samtykke bruges ikke længere. "Legitim interesse" fjernes eller begrundes.
-13. **Cookiepolitikken er generisk.** Løsning: lav en konkret tabel med navn, udbyder, formål, kategori og varighed, kun for de faktiske elementer ovenfor, samt hostingcookien og Lovables cookiefri besøgsstatistik (sidevisninger, henvisning, land, browser, enhed, tid, hastighed, fejl og klik; detaljer gemmes 90 dage, dagsoversigter 1 år). Sprog og tema klassificeres som nødvendige/præference uden samtykke (brugeranmodet funktion, cookiebekendtgørelsen § 4, stk. 2).
+13. **Cookiepolitikken er generisk.** Løsning: lav en konkret tabel med navn, udbyder, formål, kategori og varighed, kun for de faktiske elementer ovenfor. Netlifys tekniske serverlogs nævnes kort under hosting. Sprog og tema klassificeres som nødvendige/præference uden samtykke (brugeranmodet funktion, cookiebekendtgørelsen § 4, stk. 2).
 14. **Reklamation inden for 48 timer** må ikke begrænse den lovbestemte reklamationsret. Efter købeloven gælder 2 år, og kunden skal reklamere inden rimelig tid. Løsning: behold 48 timer som en opfordring og tilføj et forbehold om de ufravigelige rettigheder.
 15. **Ansvarsfraskrivelser** omformuleres, så de ikke udelukker ansvar for egen fejl.
 16. **Klagemulighed mangler**: Nævnenes Hus, Forbrugerklagenævnet og EU's klageportal. Løsning: tilføj.
